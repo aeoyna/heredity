@@ -7,13 +7,15 @@ interface SwipeCardProps {
   onSwipe: (direction: 'like' | 'nope') => void;
   isActive: boolean;
   onTap?: () => void;
+  lang?: 'ja' | 'en';
 }
 
 export const SwipeCard: React.FC<SwipeCardProps> = ({ 
   children, 
   onSwipe, 
   isActive, 
-  onTap
+  onTap,
+  lang
 }) => {
   // Motion values for tracking drag position
   const x = useMotionValue(0);
@@ -88,14 +90,14 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
           style={{ opacity: likeOpacity }}
           className="absolute top-8 left-8 border-4 border-emerald-500 text-emerald-500 font-extrabold uppercase px-4 py-2 rounded-lg text-3xl rotate-[-12deg] z-50 pointer-events-none select-none shadow-md backdrop-blur-sm"
         >
-          LIKE
+          {lang === 'ja' ? 'っぽい' : 'LIKE'}
         </motion.div>
 
         <motion.div 
           style={{ opacity: nopeOpacity }}
           className="absolute top-8 right-8 border-4 border-rose-500 text-rose-500 font-extrabold uppercase px-4 py-2 rounded-lg text-3xl rotate-[12deg] z-50 pointer-events-none select-none shadow-md backdrop-blur-sm"
         >
-          NOPE
+          {lang === 'ja' ? 'ぽくない' : 'NOPE'}
         </motion.div>
 
         {children}

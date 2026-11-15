@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Log: PWA Installation Guide Modal &amp; Japanese Swipe Labels | gene46 Blog</title>
+  <meta name="description" content="gene46 development log for August 1, 2026: implementing a PWA installation guide modal with screenshots, localizing swipe judgments to Japanese (っぽい/ぽくない), and optimizing ads.txt delivery via Cloudflare Workers.">
+  <meta name="keywords" content="gene46 dev log, PWA, progressive web app, install guide, ads.txt, Cloudflare Workers, swipe localization, August 2026">
+  <link rel="canonical" href="https://gene46.net/blog/en/dev-log-20260801.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/blog/dev-log-20260801.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/dev-log-20260801.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    .change-badge{display:inline-block;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#4ade80;padding:2px 8px;border-radius:4px;font-size:0.78rem;font-weight:600;margin-right:8px}
+    code{background:rgba(168,85,247,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.88em;color:#c084fc}
+    ul,ol{padding-left:22px}li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/" style="color:#64748b;">Home</a> &gt;
+      <a href="/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">Dev Log August 1, 2026</span>
+    </div>
+    <a href="/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/blog/dev-log-20260801.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>Dev Log: PWA Installation Guide Modal<br>&amp; Japanese Swipe Label Localization</h1>
+    <div class="meta">Published: August 1, 2026 | Category: Development Log</div>
+
+    <article>
+      <p>Three significant updates shipped today, all focused on improving user experience and infrastructure reliability. Here's what changed and why.</p>
+
+      <h2>1. <span class="change-badge">NEW</span> PWA Installation Guide Modal</h2>
+      <p>gene46 is a <strong>Progressive Web App (PWA)</strong> — it can be installed on your smartphone's home screen and used like a native app, with offline support. However, user testing consistently showed that many players didn't know PWA installation was possible, or didn't know how to do it.</p>
+      <p>Today's update adds a PWA installation guide modal, accessible from the main menu. The modal includes:</p>
+      <ul>
+        <li><strong>iOS (Safari):</strong> Step-by-step instructions with screenshots showing the Share → Add to Home Screen flow.</li>
+        <li><strong>Android (Chrome):</strong> Instructions for the Chrome install prompt or manual menu → Add to Home Screen.</li>
+        <li><strong>Desktop (Chrome/Edge):</strong> Instructions for the address bar install icon.</li>
+      </ul>
+
+      <div class="card">
+        <h3>Why This Matters</h3>
+        <p>Installed PWA users have significantly better retention than browser users:</p>
+        <ul>
+          <li>Faster app launch (no browser chrome, no URL bar).</li>
+          <li>Home screen icon = higher return visit rate.</li>
+          <li>Service worker caching = works offline and loads faster.</li>
+          <li>Full-screen display = better swipe experience on mobile.</li>
+        </ul>
+        <p>Getting more users to install the PWA is one of the highest-impact UX improvements we can make.</p>
+      </div>
+
+      <h2>2. <span class="change-badge">UPDATE</span> Swipe Label Localization: っぽい / ぽくない</h2>
+      <p>Previously, swipe judgment labels were displayed in English: <strong>"LIKE"</strong> and <strong>"NOPE"</strong>. User feedback indicated these felt foreign and jarring for Japanese users — the app's primary audience.</p>
+      <p>Today's update changes the labels to Japanese:</p>
+      <ul>
+        <li><strong>"LIKE" → "っぽい"</strong> (Looks like it / has that quality / I feel it)</li>
+        <li><strong>"NOPE" → "ぽくない"</strong> (Doesn't have that quality / not feeling it)</li>
+      </ul>
+
+      <div class="card">
+        <h3>Why "っぽい / ぽくない"?</h3>
+        <p>These labels were chosen deliberately over more literal translations of "like" (好き) or "good" (いい) because they capture the <em>evaluative nature of aesthetic judgment</em> more precisely.</p>
+        <p>When evolving art in gene46, you're not evaluating whether you personally "like" an image in a general sense — you're evaluating whether it "has the quality you're selecting for." The っぽい suffix in Japanese expresses exactly this: "it has that -ness / that quality."</p>
+        <p>This is analogous to how breeders talk: "this one is very [trait]-ish" — not "I like this one" in an absolute sense, but "this one has the property I'm selecting for."</p>
+      </div>
+
+      <h2>3. <span class="change-badge">FIX</span> ads.txt &amp; robots.txt Delivery via Cloudflare Workers</h2>
+      <p>gene46 is built as a React SPA (Single Page Application) deployed on Cloudflare Workers. SPAs route all requests through JavaScript, which can cause issues with server-side files that need to be served with specific MIME types and paths.</p>
+      <p>Two infrastructure files were failing to reach their consumers reliably:</p>
+      <ul>
+        <li><code>/ads.txt</code> — required by Google AdSense to verify publisher authorization.</li>
+        <li><code>/robots.txt</code> — required by search engine crawlers to understand crawl policy.</li>
+        <li><code>/sitemap.xml</code> — required by Google Search Console to discover all pages.</li>
+      </ul>
+      <p>The fix intercepts these requests at the Cloudflare Worker layer before they reach the SPA router, serving them directly with correct MIME types (<code>text/plain</code> for txt files, <code>application/xml</code> for sitemap.xml).</p>
+
+      <div class="card">
+        <h3>Why This Matters for AdSense</h3>
+        <p>Google AdSense's crawler verifies ads.txt before serving ads. If ads.txt cannot be reliably fetched at <code>https://yourdomain.com/ads.txt</code>, AdSense marks the publisher as "unauthorized" and may withhold ads. The Cloudflare Workers routing fix ensures ads.txt is served correctly on every request, regardless of SPA routing state.</p>
+      </div>
+
+      <h2>What's Next</h2>
+      <ul>
+        <li>Google Search Console sitemap processing — waiting for crawler confirmation.</li>
+        <li>Blog article indexing — requesting individual URL inspection for all 12 articles.</li>
+        <li>Continued AdSense review process — the site now has substantial text content across blog articles and the static SEO layer in index.html.</li>
+      </ul>
+
+      <div class="card" style="background:rgba(168,85,247,0.01);border:1px solid rgba(168,85,247,0.08);font-size:0.85rem;margin-top:40px;">
+        <h4 style="margin-top:0;color:#c084fc;">About the Author</h4>
+        <p style="margin-bottom:0;color:#94a3b8;"><strong>gene46 Development Team</strong><br>
+        These dev logs document real development decisions and their rationale, including infrastructure challenges that apply to any React SPA deployed on Cloudflare Workers.</p>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/blog/en/dev-log-20260723.html">Dev Log: July 23 — Soul Shop, Swipe Bulk Sync</a></li>
+          <li>👉 <a href="/blog/en/how-to-play.html">How to Play gene46 — Complete Guide</a></li>
+          <li>👉 <a href="/blog/en/ga-basics.html">What is a Genetic Algorithm?</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p><a href="/">Back to App</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/contact.html">Contact</a></p>
+    </footer>
+  </div>
+</body>
+</html>

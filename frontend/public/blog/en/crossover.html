@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crossover in Genetic Algorithms: DNA Blending Explained | gene46 Blog</title>
+  <meta name="description" content="How does crossover work in Genetic Algorithms? Single-point, uniform, and real-valued (BLX-α) crossover methods explained with examples from gene46's generative art evolution system.">
+  <meta name="keywords" content="crossover, genetic algorithm, DNA blending, single-point crossover, uniform crossover, BLX-alpha, gene46, evolutionary computation">
+  <link rel="canonical" href="https://gene46.net/blog/en/crossover.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/blog/crossover.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/crossover.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    code{background:rgba(168,85,247,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;color:#c084fc}
+    ul,ol{padding-left:22px}li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/" style="color:#64748b;">Home</a> &gt;
+      <a href="/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">Crossover in Genetic Algorithms</span>
+    </div>
+    <a href="/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/blog/crossover.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>Crossover in Genetic Algorithms<br>— DNA Blending Explained</h1>
+    <div class="meta">Published: July 10, 2026 | Category: Algorithm Deep Dive</div>
+
+    <article>
+      <p>In biological reproduction, offspring inherit traits from both parents — a child might have their mother's eyes and their father's nose. Genetic Algorithms replicate this exact mechanism through <strong>crossover (recombination)</strong>, the process of combining two parent DNA arrays to produce a new child individual.</p>
+      <p>Crossover is arguably the most important operator in a GA. Without it, a GA is little more than random search. With it, evolution can rapidly assemble beneficial building blocks from different parents into superior offspring.</p>
+
+      <h2>1. Why Crossover Works: The Building Block Hypothesis</h2>
+      <p>John Holland's <strong>Schema Theorem</strong> and the associated <em>Building Block Hypothesis</em> explain why crossover is so effective. Short, low-order, high-fitness gene sequences (called <em>schemata</em> or building blocks) tend to be preserved and combined across generations.</p>
+      <p>Imagine Parent A has excellent color genes and Parent B has excellent shape genes. Crossover can combine them, potentially producing a child that inherits both advantages simultaneously — something that random mutation alone would take exponentially longer to stumble upon.</p>
+
+      <h2>2. Types of Crossover</h2>
+
+      <h3>Single-Point Crossover</h3>
+      <p>The simplest form. A random cut point is chosen along the DNA string. The two parents exchange the tail segments after that cut point:</p>
+      <div class="card">
+        <p style="font-family:monospace;font-size:0.9rem;color:#a5b4fc;">
+          Parent A: [A1 A2 A3 | A4 A5 A6]<br>
+          Parent B: [B1 B2 B3 | B4 B5 B6]<br><br>
+          Child 1:  [A1 A2 A3 | B4 B5 B6]<br>
+          Child 2:  [B1 B2 B3 | A4 A5 A6]
+        </p>
+      </div>
+      <p>Simple and fast, but limited: genes on the same side of the cut always stay together.</p>
+
+      <h3>Two-Point Crossover</h3>
+      <p>Two cut points are chosen, and the middle segment is swapped. This allows more varied gene combinations than single-point crossover.</p>
+
+      <h3>Uniform Crossover</h3>
+      <p>For each gene position, flip a coin: inherit from Parent A or Parent B with equal probability. This produces the most diverse offspring and is used in gene46.</p>
+      <div class="card">
+        <h3>Uniform Crossover in gene46</h3>
+        <p>Each of the dozens of real-valued DNA parameters (curve coordinates, colors, line widths) is independently assigned from either parent at 50% probability. This creates children that are genuine mixes of both parents' visual traits rather than inheriting a contiguous "half" from each.</p>
+      </div>
+
+      <h3>Real-Valued Crossover: BLX-α (Blend Crossover)</h3>
+      <p>For real-numbered genes, simple segment swapping can be wasteful. BLX-α (Blend Crossover Alpha) instead samples child gene values from within — and slightly beyond — the range between the two parents' values:</p>
+      <div class="card">
+        <p style="font-family:monospace;font-size:0.9rem;color:#a5b4fc;">
+          Parent A gene: 0.3<br>
+          Parent B gene: 0.7<br>
+          α = 0.5<br><br>
+          Range: [0.3, 0.7], extended by α → [0.1, 0.9]<br>
+          Child gene: sampled uniformly from [0.1, 0.9]
+        </p>
+      </div>
+      <p>The α parameter controls how far beyond the parents' range the child can explore. Higher α = more exploratory; lower α = more conservative blending.</p>
+
+      <h2>3. Crossover Rate</h2>
+      <p>Not every pair of parents undergoes crossover. The <strong>crossover rate</strong> (typically 0.6–0.9) determines the probability that two parents actually recombine versus simply copying themselves. A common configuration:</p>
+      <ul>
+        <li>Crossover rate: 0.8 (80% of pairs recombine)</li>
+        <li>Mutation rate: 0.01–0.05 (1–5% chance per gene)</li>
+      </ul>
+
+      <h2>4. Crossover vs. Mutation: Complementary Roles</h2>
+      <p>Crossover and mutation serve different evolutionary roles:</p>
+      <ul>
+        <li><strong>Crossover</strong> explores new combinations of <em>existing</em> good genes — exploiting what evolution has already discovered.</li>
+        <li><strong>Mutation</strong> introduces genuinely new genetic material — exploring regions of the search space that no parent has visited.</li>
+      </ul>
+      <p>A GA without crossover is slow to combine beneficial traits. A GA without mutation is vulnerable to premature convergence. Together, they balance <em>exploitation</em> and <em>exploration</em>.</p>
+
+      <h2>5. What Crossover Looks Like in Practice (gene46)</h2>
+      <p>When you right-swipe 8 individuals in gene46, those 8 become the parent pool. The system randomly pairs them and applies uniform crossover across all DNA parameters. The resulting children inherit a random mix of each parent's curve positions, color values, and shape parameters — creating visual offspring that genuinely resemble both parents while introducing novel combinations neither parent possessed.</p>
+      <p>This is why certain visual traits (a particular curve shape, a color family) can persist and strengthen across many generations: they are repeatedly selected and recombined into winning combinations.</p>
+
+      <div class="card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(168,85,247,0.15);">
+        <h3 style="margin-top:0;font-size:1.05rem;">📚 References</h3>
+        <ul style="font-size:0.85rem;color:#94a3b8;margin-bottom:0;">
+          <li>John H. Holland (1975), <em>Adaptation in Natural and Artificial Systems</em></li>
+          <li>L.J. Eshelman &amp; J.D. Schaffer (1993), <em>Real-Coded Genetic Algorithms and Interval-Schemata</em></li>
+          <li><a href="https://en.wikipedia.org/wiki/Crossover_(genetic_algorithm)" target="_blank" rel="noopener noreferrer">Wikipedia: Crossover (genetic algorithm)</a></li>
+        </ul>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/blog/en/ga-basics.html">What is a Genetic Algorithm? Core Processes</a></li>
+          <li>👉 <a href="/blog/en/mutation.html">Why Mutation Matters: Diversity &amp; Evolution</a></li>
+          <li>👉 <a href="/blog/en/local-optima.html">Escaping Local Optima with the Fork Strategy</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p><a href="/">Back to App</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/contact.html">Contact</a></p>
+    </footer>
+  </div>
+</body>
+</html>

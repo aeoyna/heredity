@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Activity, Sparkles, RefreshCw, ShieldAlert, Plus, X, Star, Trash2, ShoppingCart, List, Diamond, Download, GitFork, Dna, Copy, Pencil, Battery, ArrowUpCircle, Search, Volume2, VolumeX, Share2, ShoppingBag, Users, Zap, BookOpen } from 'lucide-react';
+import { Activity, Sparkles, RefreshCw, ShieldAlert, Plus, X, Star, Trash2, ShoppingCart, List, Diamond, Download, GitFork, Dna, Copy, Pencil, Battery, ArrowUpCircle, Search, Volume2, VolumeX, Share2, ShoppingBag, Users, Zap, BookOpen, ChevronLeft, ChevronRight, Monitor, Smartphone } from 'lucide-react';
 import type { LineDNA, MosaicDNA } from '../../backend/src/shared-types';
 import { SwipeCard } from './components/SwipeCard';
 import { LineCanvas } from './components/LineCanvas';
@@ -358,10 +358,14 @@ export default function App() {
   const [commercialLang, setCommercialLang] = useState<'ja' | 'en'>('ja');
 
   // Global/Menu Language State
+  // On first visit (no saved preference), language is auto-detected from IP country in fetchCountry().
   const [lang, setLang] = useState<'ja' | 'en'>(() => {
     try {
       const saved = localStorage.getItem('project_x_lang');
-      return saved === 'en' ? 'en' : 'ja';
+      // Only use saved value if explicitly set by the user ('ja' or 'en').
+      // If null/undefined, default to 'ja' until geo is fetched.
+      if (saved === 'ja' || saved === 'en') return saved;
+      return 'ja';
     } catch (e) {
       return 'ja';
     }
@@ -418,6 +422,9 @@ export default function App() {
   // PWA installation states
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isPwaInstalled, setIsPwaInstalled] = useState<boolean>(false);
+  const [showPwaGuideModal, setShowPwaGuideModal] = useState<boolean>(false);
+  const [pwaGuideTab, setPwaGuideTab] = useState<'ios' | 'android'>('ios');
+  const [pwaGuideStep, setPwaGuideStep] = useState<number>(0);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -436,7 +443,7 @@ export default function App() {
     };
   }, []);
 
-  // Stamina State (Persistent in LocalStorage, Signed & Obfuscated, Initial limit = 80)
+  // Stamina State (Persistent in LocalStorage, Signed & Obfuscated, Initial limit = 60)
   const [staminaData, setStaminaData] = useState<{
     stamina: number;
     maxStamina: number;
@@ -464,11 +471,11 @@ export default function App() {
       console.error('Failed to load stamina data:', e);
     }
     return {
-      stamina: 80,
-      maxStamina: 80,
+      stamina: 60,
+      maxStamina: 60,
       lifetimeSwipes: 0,
       lastRecoveryTime: Date.now(),
-      souls: 0,
+      souls: 300,
       isAdFree: false,
       outs: 0,
       lastOutRecoveryTime: 0,
@@ -856,7 +863,7 @@ export default function App() {
   const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
   const [country, setCountry] = useState<string>('JP');
 
-  // Fetch user country for targeted ads
+  // Fetch user country for targeted ads and auto language detection
   useEffect(() => {
     const fetchCountry = async () => {
       try {
@@ -871,6 +878,17 @@ export default function App() {
           const data = await res.json();
           if (data.country) {
             setCountry(data.country);
+
+            // Auto-detect language on first visit only (no explicit user preference saved).
+            try {
+              const savedLang = localStorage.getItem('project_x_lang');
+              if (savedLang !== 'ja' && savedLang !== 'en') {
+                const detectedLang = data.country === 'JP' ? 'ja' : 'en';
+                setLang(detectedLang);
+                setCommercialLang(detectedLang);
+                localStorage.setItem('project_x_lang', detectedLang);
+              }
+            } catch (e) {}
           }
         }
       } catch (err) {
@@ -1914,7 +1932,10 @@ export default function App() {
 
   const handleInstallPwa = async () => {
     if (!deferredPrompt) {
-      alert(lang === 'en' ? "For iOS (Safari), tap the Share icon at the bottom of the browser (square with up arrow) and select 'Add to Home Screen'.\n\nFor Android/Chrome etc., it may already be installed, or you can install it from the browser menu." : "iOS (Safari) の場合は、ブラウザ下部の共有アイコン（スクエアに上矢印）をタップし、「ホーム画面に追加」を選択してください。\n\nAndroid/Chrome等の場合は、すでにインストールされているか、ブラウザメニューからインストールできます。");
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      setPwaGuideTab(isIOS ? 'ios' : 'android');
+      setPwaGuideStep(0);
+      setShowPwaGuideModal(true);
       return;
     }
     try {
@@ -2583,7 +2604,7 @@ export default function App() {
                   {/* Left Swipe Hint */}
                   <div className="flex items-center gap-1.5 opacity-60">
                     <span className="text-xs font-black animate-bounce-x">←</span>
-                    <span className="font-extrabold text-[9px] tracking-widest">NOPE</span>
+                    <span className="font-extrabold text-[9px] tracking-widest">{lang === 'ja' ? 'ぽくない' : 'NOPE'}</span>
                   </div>
 
                   {/* Gene History Trigger Link (Center) */}
@@ -2602,7 +2623,7 @@ export default function App() {
 
                   {/* Right Swipe Hint */}
                   <div className="flex items-center gap-1.5 opacity-60">
-                    <span className="font-extrabold text-[9px] tracking-widest">LIKE</span>
+                    <span className="font-extrabold text-[9px] tracking-widest">{lang === 'ja' ? 'っぽい' : 'LIKE'}</span>
                     <span className="text-xs font-black animate-bounce-x-reverse">→</span>
                   </div>
                 </div>
@@ -2715,6 +2736,7 @@ export default function App() {
                             setForkThreadName('');
                             setShowDetailModal(true);
                           }}
+                          lang={lang}
                         >
                           {staminaData.lifetimeSwipes === 0 && isActive ? (
                             <div className="w-full h-full bg-white flex flex-col items-center justify-center p-6 text-center select-none">
@@ -2729,7 +2751,7 @@ export default function App() {
                               </p>
                             </div>
                           ) : card.is_honeypot ? (
-                            <NoiseCard requiredSwipe={card.required_swipe} />
+                            <NoiseCard requiredSwipe={card.required_swipe} lang={lang} />
                           ) : mode === 'line' ? (
                             <LineCanvas 
                               dna={card.dna as LineDNA} 
@@ -3687,6 +3709,225 @@ export default function App() {
                       </div>
                     ))}
                   </div>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* PWA Installation Guide Modal */}
+      <AnimatePresence>
+        {showPwaGuideModal && (
+          <div 
+            onClick={() => setShowPwaGuideModal(false)}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6"
+          >
+            <motion.div
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="w-full max-w-sm bg-[#0a0b10] border border-gray-900 rounded-2xl p-6 shadow-2xl relative overflow-hidden"
+            >
+              {/* Background gradient flare */}
+              <div className="absolute top-[-50%] left-[-50%] w-[100%] h-[100%] rounded-full bg-indigo-500/5 blur-[80px] pointer-events-none" />
+
+              <div className="flex items-center justify-between mb-4 relative z-10 border-b border-gray-900 pb-3">
+                <div className="text-left">
+                  <span className="text-[8px] uppercase tracking-widest text-indigo-500 font-bold block">
+                    {lang === 'ja' ? 'アプリ導入ガイド' : 'PWA Installation Guide'}
+                  </span>
+                  <h3 className="text-sm font-bold text-gray-200">
+                    {lang === 'ja' ? 'ホーム画面にアプリを追加' : 'Add App to Home Screen'}
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowPwaGuideModal(false)}
+                  className="p-1 text-gray-500 hover:text-gray-300 rounded-lg hover:bg-gray-900 transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* OS Tabs */}
+              <div className="flex border-b border-gray-900 mb-4 relative z-10 text-[10px] font-bold">
+                <button
+                  onClick={() => {
+                    playClick();
+                    setPwaGuideTab('ios');
+                    setPwaGuideStep(0);
+                  }}
+                  className={`flex-1 py-2 text-center border-b-2 transition-all flex items-center justify-center gap-1.5 ${
+                    pwaGuideTab === 'ios'
+                      ? 'border-indigo-500 text-indigo-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-300'
+                  }`}
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  iPhone (iOS)
+                </button>
+                <button
+                  onClick={() => {
+                    playClick();
+                    setPwaGuideTab('android');
+                    setPwaGuideStep(0);
+                  }}
+                  className={`flex-1 py-2 text-center border-b-2 transition-all flex items-center justify-center gap-1.5 ${
+                    pwaGuideTab === 'android'
+                      ? 'border-indigo-500 text-indigo-400'
+                      : 'border-transparent text-gray-500 hover:text-gray-300'
+                  }`}
+                >
+                  <Monitor className="w-3.5 h-3.5" />
+                  Android / Chrome (PC)
+                </button>
+              </div>
+
+              {/* Step Carousel / Guided Content */}
+              <div className="relative z-10 flex flex-col items-center gap-4">
+                {pwaGuideTab === 'ios' ? (
+                  // iOS Safari steps
+                  <>
+                    <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black/60 border border-gray-900 relative flex items-center justify-center shadow-lg">
+                      <img 
+                        src={`/ios_step${pwaGuideStep + 1}.jpg`} 
+                        alt={`iOS Step ${pwaGuideStep + 1}`}
+                        className="h-full w-auto object-contain"
+                      />
+                      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[8px] text-indigo-300 font-bold border border-indigo-500/20">
+                        Step {pwaGuideStep + 1} / 4
+                      </span>
+                    </div>
+
+                    <div className="w-full text-center px-1">
+                      <p className="text-[11px] text-gray-300 font-medium leading-relaxed min-h-[44px] flex items-center justify-center">
+                        {pwaGuideStep === 0 && (lang === 'ja' ? 'Safariブラウザ下部の「共有」ボタン（四角から上矢印が出ているアイコン）をタップします。' : 'Tap the "Share" button (square icon with an up arrow) at the bottom of the Safari browser.')}
+                        {pwaGuideStep === 1 && (lang === 'ja' ? 'メニューが表示されたら、下方向にスクロールします。' : 'When the menu appears, scroll down.')}
+                        {pwaGuideStep === 2 && (lang === 'ja' ? '「ホーム画面に追加」をタップします。' : 'Tap "Add to Home Screen" from the menu list.')}
+                        {pwaGuideStep === 3 && (lang === 'ja' ? '右上の「追加」ボタンをタップすると、ホーム画面にアプリがインストールされます。' : 'Tap the "Add" button in the top-right corner to install it to your home screen.')}
+                      </p>
+                    </div>
+
+                    {/* Step Carousel Controls */}
+                    <div className="w-full flex items-center justify-between mt-1">
+                      <button
+                        onClick={() => {
+                          playClick();
+                          setPwaGuideStep(prev => Math.max(0, prev - 1));
+                        }}
+                        disabled={pwaGuideStep === 0}
+                        className={`p-1.5 rounded-lg border transition-all ${
+                          pwaGuideStep === 0
+                            ? 'border-gray-900/50 text-gray-800 cursor-not-allowed'
+                            : 'border-gray-800 text-gray-400 hover:text-gray-200 hover:bg-gray-900'
+                        }`}
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+
+                      {/* Step Indicator dots */}
+                      <div className="flex gap-1.5">
+                        {[0, 1, 2, 3].map(dot => (
+                          <button
+                            key={dot}
+                            onClick={() => {
+                              playClick();
+                              setPwaGuideStep(dot);
+                            }}
+                            className={`w-1.5 h-1.5 rounded-full transition-all ${
+                              pwaGuideStep === dot ? 'bg-indigo-500 w-3' : 'bg-gray-800'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          playClick();
+                          setPwaGuideStep(prev => Math.min(3, prev + 1));
+                        }}
+                        disabled={pwaGuideStep === 3}
+                        className={`p-1.5 rounded-lg border transition-all ${
+                          pwaGuideStep === 3
+                            ? 'border-gray-900/50 text-gray-800 cursor-not-allowed'
+                            : 'border-gray-800 text-gray-400 hover:text-gray-200 hover:bg-gray-900'
+                        }`}
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  // Android/Chrome steps
+                  <>
+                    <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black/60 border border-gray-900 relative flex items-center justify-center shadow-lg">
+                      <img 
+                        src={`/pwa_step${pwaGuideStep + 1}.${pwaGuideStep === 0 ? 'png' : 'jpg'}`} 
+                        alt={`Android Step ${pwaGuideStep + 1}`}
+                        className="h-full w-auto object-contain"
+                      />
+                      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[8px] text-indigo-300 font-bold border border-indigo-500/20">
+                        Step {pwaGuideStep + 1} / 2
+                      </span>
+                    </div>
+
+                    <div className="w-full text-center px-1">
+                      <p className="text-[11px] text-gray-300 font-medium leading-relaxed min-h-[44px] flex items-center justify-center">
+                        {pwaGuideStep === 0 && (lang === 'ja' ? 'ブラウザメニュー（通常は右上または右下の「︙」）をタップします。' : 'Tap the browser menu icon (usually three vertical dots "︙").')}
+                        {pwaGuideStep === 1 && (lang === 'ja' ? '「アプリをインストール」または「ホーム画面に追加」をタップします。' : 'Tap "Install app" or "Add to Home Screen" from the menu list.')}
+                      </p>
+                    </div>
+
+                    {/* Step Carousel Controls */}
+                    <div className="w-full flex items-center justify-between mt-1">
+                      <button
+                        onClick={() => {
+                          playClick();
+                          setPwaGuideStep(prev => Math.max(0, prev - 1));
+                        }}
+                        disabled={pwaGuideStep === 0}
+                        className={`p-1.5 rounded-lg border transition-all ${
+                          pwaGuideStep === 0
+                            ? 'border-gray-900/50 text-gray-800 cursor-not-allowed'
+                            : 'border-gray-800 text-gray-400 hover:text-gray-200 hover:bg-gray-900'
+                        }`}
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+
+                      {/* Step Indicator dots */}
+                      <div className="flex gap-1.5">
+                        {[0, 1].map(dot => (
+                          <button
+                            key={dot}
+                            onClick={() => {
+                              playClick();
+                              setPwaGuideStep(dot);
+                            }}
+                            className={`w-1.5 h-1.5 rounded-full transition-all ${
+                              pwaGuideStep === dot ? 'bg-indigo-500 w-3' : 'bg-gray-800'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          playClick();
+                          setPwaGuideStep(prev => Math.min(1, prev + 1));
+                        }}
+                        disabled={pwaGuideStep === 1}
+                        className={`p-1.5 rounded-lg border transition-all ${
+                          pwaGuideStep === 1
+                            ? 'border-gray-900/50 text-gray-800 cursor-not-allowed'
+                            : 'border-gray-800 text-gray-400 hover:text-gray-200 hover:bg-gray-900'
+                        }`}
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
                 )}
               </div>
             </motion.div>
@@ -5209,7 +5450,7 @@ export default function App() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm sm:text-base font-bold text-gray-100 border-l-4 border-purple-500 pl-3">
-                📚 公式解説ブログ &amp; 攻略ガイド全11記事
+                📚 公式解説ブログ &amp; 攻略ガイド全12記事
               </h3>
               <a href="/blog/index.html" target="_blank" rel="noreferrer" className="text-xs text-purple-400 hover:text-purple-300 font-medium">
                 ブログ一覧を見る →
@@ -5218,6 +5459,7 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               {[
+                { href: '/blog/dev-log-20260801.html', title: '📢 PWA導入＆スワイプ日本語化', desc: '画像付きPWA追加ガイドの実装、スワイプ判定の日本語化（っぽい/ぽくない）、ads.txtの最適化。' },
                 { href: '/blog/how-to-play.html', title: '🎮 遊び方ガイド（完全版）', desc: 'スワイプ操作、世代交代、ソウル・スタミナ、フォーク機能を解説。' },
                 { href: '/blog/ga-basics.html', title: '🧬 GAの仕組みと基本プロセス', desc: '選択淘汰・交叉・突然変異のメカニズムを学術的に説明。' },
                 { href: '/blog/breeding-tips.html', title: '🌸 魅惑の個体を育てるコツ', desc: '適応度の一貫性を保ち、洗練された模様を育てる攻略手法。' },

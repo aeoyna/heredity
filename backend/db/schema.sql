@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS threads (
     created_at TEXT NOT NULL,
     line_count INTEGER NOT NULL DEFAULT 10,
     total_swipes INTEGER NOT NULL DEFAULT 0,
-    current_generation INTEGER NOT NULL DEFAULT 0
+    current_generation INTEGER NOT NULL DEFAULT 0,
+    preview_dna TEXT
 );
 
 CREATE TABLE IF NOT EXISTS specimens (
@@ -52,11 +53,11 @@ CREATE TABLE IF NOT EXISTS user_sessions (
     bot_flag INTEGER DEFAULT 0,
     banned INTEGER DEFAULT 0,
     last_swipe_at TEXT,
-    stamina INTEGER DEFAULT 80,
-    max_stamina INTEGER DEFAULT 80,
+    stamina INTEGER DEFAULT 60,
+    max_stamina INTEGER DEFAULT 60,
     lifetime_swipes INTEGER DEFAULT 0,
     last_recovery_time INTEGER DEFAULT 0,
-    souls INTEGER DEFAULT 0,
+    souls INTEGER DEFAULT 300,
     is_ad_free INTEGER DEFAULT 0,
     outs INTEGER DEFAULT 0,
     last_out_recovery_time INTEGER DEFAULT 0,

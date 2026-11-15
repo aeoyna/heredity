@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Optima in Genetic Algorithms — How to Escape with Fork | gene46 Blog</title>
+  <meta name="description" content="What is a local optimum in Genetic Algorithms? Why does evolution stagnate, and how does the Fork feature in gene46 provide an escape route? Explained with practical examples.">
+  <meta name="keywords" content="local optima, genetic algorithm, premature convergence, fork, diversity, gene46, evolutionary stagnation">
+  <link rel="canonical" href="https://gene46.net/blog/en/local-optima.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/blog/local-optima.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/local-optima.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    ul,ol{padding-left:22px}li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/" style="color:#64748b;">Home</a> &gt;
+      <a href="/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">Local Optima &amp; Fork</span>
+    </div>
+    <a href="/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/blog/local-optima.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>Local Optima in Genetic Algorithms<br>— How to Escape with Fork</h1>
+    <div class="meta">Published: July 15, 2026 | Category: Algorithm Deep Dive</div>
+
+    <article>
+      <p>One of the most frustrating experiences in gene46 — and in Genetic Algorithms generally — is when evolution stagnates. You're swiping, generations are ticking up, but the art stops improving. Every card looks the same. This is called getting trapped in a <strong>local optimum</strong>, and understanding why it happens is the key to escaping it.</p>
+
+      <h2>1. What Is a Local Optimum?</h2>
+      <p>In optimization, a <strong>global optimum</strong> is the best possible solution anywhere in the search space. A <strong>local optimum</strong> is a solution that appears best when you only look at nearby options — but much better solutions exist further away.</p>
+
+      <div class="card">
+        <h3>The Mountain Analogy</h3>
+        <p>Imagine you're blindfolded in a mountain range, trying to find the highest peak. You can feel the slope under your feet, so you always walk uphill. Eventually you reach a summit — you can't go higher in any direction.</p>
+        <p>But are you at the <em>highest</em> mountain? You don't know. You might be on a small hill while a much taller peak exists just over the valley. Gradient-based optimization gets stuck here. GAs, with their population-level search, try to avoid this — but they too can get trapped.</p>
+      </div>
+
+      <h2>2. Why GAs Get Trapped in Local Optima</h2>
+      <p>In a GA, premature convergence — all individuals becoming genetically similar — is the main cause of getting stuck in local optima. Once the population converges:</p>
+      <ul>
+        <li>Crossover just shuffles similar genes, producing nearly identical offspring.</li>
+        <li>The low mutation rate rarely produces changes large enough to escape the current fitness region.</li>
+        <li>The GA is effectively exploring only a tiny neighborhood of the search space.</li>
+      </ul>
+      <p>In gene46, this manifests as every card in a generation looking nearly identical — you've hit a local optimum in the aesthetic fitness landscape.</p>
+
+      <h2>3. Standard GA Techniques for Escaping Local Optima</h2>
+
+      <h3>Niching &amp; Fitness Sharing</h3>
+      <p>Distribute the population across multiple fitness peaks simultaneously by penalizing individuals that are too similar to each other (fitness sharing). This maintains diversity and explores multiple regions concurrently.</p>
+
+      <h3>Island Model (Parallel GAs)</h3>
+      <p>Run multiple independent GA populations ("islands") in parallel, and occasionally migrate individuals between islands. Each island converges to a different local optimum, and migration allows cross-pollination between them.</p>
+
+      <h3>Simulated Annealing Hybrid</h3>
+      <p>Occasionally accept worse solutions (with decreasing probability over time, like a cooling metal). This allows temporary fitness decreases to escape local optima valleys.</p>
+
+      <h3>Increased Mutation Rate</h3>
+      <p>When stagnation is detected, temporarily increase the mutation rate to inject new genetic diversity — then reduce it again once diversity is restored.</p>
+
+      <h2>4. gene46's Solution: The Fork Feature</h2>
+      <p>gene46 implements a player-accessible version of the island model through the <strong>Fork</strong> feature. When you fork a thread:</p>
+      <ol>
+        <li>The current thread continues evolving along its current trajectory.</li>
+        <li>A new thread is created as an identical copy of the current state.</li>
+        <li>You can now apply a completely different selection strategy on the fork.</li>
+        <li>The two branches explore different regions of the aesthetic fitness landscape simultaneously.</li>
+      </ol>
+
+      <div class="card">
+        <h3>Practical Fork Strategy</h3>
+        <p>When evolution stagnates around Gen 20–30:</p>
+        <ul>
+          <li><strong>Fork the thread.</strong></li>
+          <li>In Branch A: continue your current selection strategy.</li>
+          <li>In Branch B: deliberately select the individuals you would normally reject — the unusual outliers, the "weird" ones. This forces exploration of unexplored fitness regions.</li>
+          <li>After 5–10 generations, compare the two branches. Often, Branch B opens up stunning new territory.</li>
+        </ul>
+      </div>
+
+      <h2>5. Why Local Optima Actually Matter in Creative Evolution</h2>
+      <p>In traditional optimization, local optima are pure failure. In <em>creative</em> evolution like gene46, local optima are more nuanced:</p>
+      <ul>
+        <li>Each local optimum represents a <strong>distinct aesthetic style</strong> — a coherent visual language the evolution has converged on.</li>
+        <li>Staying in a local optimum and refining it can produce extremely polished, consistent art.</li>
+        <li>Escaping to a new local optimum means discovering a completely different style.</li>
+      </ul>
+      <p>The Fork feature lets you do both simultaneously — maintaining and refining one style while exploring new territory in a parallel branch. This mirrors how professional artists work: mastering one style while experimenting in another.</p>
+
+      <div class="card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(168,85,247,0.15);">
+        <h3 style="margin-top:0;font-size:1.05rem;">📚 References</h3>
+        <ul style="font-size:0.85rem;color:#94a3b8;margin-bottom:0;">
+          <li>Goldberg, D.E. &amp; Richardson, J. (1987), <em>Genetic Algorithms with Sharing for Multimodal Function Optimization</em></li>
+          <li>Whitley, D. et al. (1999), <em>Island Model Genetic Algorithms</em>, Evolutionary Computation</li>
+          <li><a href="https://en.wikipedia.org/wiki/Local_optimum" target="_blank" rel="noopener noreferrer">Wikipedia: Local Optimum</a></li>
+        </ul>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/blog/en/mutation.html">Why Mutation Matters: Diversity &amp; Evolution</a></li>
+          <li>👉 <a href="/blog/en/breeding-tips.html">Tips for Cultivating Beautiful Generative Art</a></li>
+          <li>👉 <a href="/blog/en/ga-basics.html">What is a Genetic Algorithm? Core Processes</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p><a href="/">Back to App</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/contact.html">Contact</a></p>
+    </footer>
+  </div>
+</body>
+</html>

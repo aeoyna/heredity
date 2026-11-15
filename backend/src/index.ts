@@ -76,7 +76,7 @@ const SOUL_GRANT_EXPIRY_MS = 180 * 24 * 60 * 60 * 1000;
 
 async function ensureUserSessionRow(db: D1Database, sessionId: string, now: number): Promise<void> {
   await db.prepare(
-    "INSERT OR IGNORE INTO user_sessions (session_id, stamina, max_stamina, last_recovery_time, souls, souls_version) VALUES (?, 80, 80, ?, 0, 0)"
+    "INSERT OR IGNORE INTO user_sessions (session_id, stamina, max_stamina, last_recovery_time, souls, souls_version) VALUES (?, 60, 60, ?, 300, 0)"
   ).bind(sessionId, now).run();
 }
 
@@ -157,7 +157,7 @@ async function reconcileSoulBalance(
     "SELECT souls, souls_version FROM user_sessions WHERE session_id = ?"
   ).bind(sessionId).first<{ souls: number; souls_version: number }>();
 
-  const rowSouls = Math.max(0, row?.souls ?? 0);
+  const rowSouls = Math.max(0, row?.souls ?? 300);
   const rowVersion = Math.max(0, row?.souls_version ?? 0);
   let currentSouls = rowSouls;
   const currentVersion = rowVersion;
@@ -334,7 +334,7 @@ async function handlePostAnonymousAuth(request: Request, env: Env): Promise<Resp
   const nowStr = new Date().toISOString();
 
   await env.DB.prepare(
-    "INSERT INTO user_sessions (session_id, clerk_user_id, daily_swipes, bot_flag, banned, last_swipe_at) VALUES (?, NULL, 0, 0, 0, ?)"
+    "INSERT INTO user_sessions (session_id, clerk_user_id, daily_swipes, bot_flag, banned, last_swipe_at, stamina, max_stamina, souls) VALUES (?, NULL, 0, 0, 0, ?, 60, 60, 300)"
   ).bind(sessionId, nowStr).run();
 
   const jwtSecret = env.JWT_SECRET || 'dev-secret-key';
@@ -484,11 +484,11 @@ async function handleGetGoogleCallback(request: Request, env: Env): Promise<Resp
 
     // Helper to parse database row to GameState structure safely
     const parseState = (row: any): GameState => ({
-      stamina: row?.stamina ?? 80,
-      maxStamina: row?.max_stamina ?? 80,
+      stamina: row?.stamina ?? 60,
+      maxStamina: row?.max_stamina ?? 60,
       lifetimeSwipes: row?.lifetime_swipes ?? 0,
       lastRecoveryTime: row?.last_recovery_time ?? Date.now(),
-      souls: row?.souls ?? 0,
+      souls: row?.souls ?? 300,
       isAdFree: (row?.is_ad_free ?? 0) === 1,
       outs: row?.outs ?? 0,
       lastOutRecoveryTime: row?.last_out_recovery_time ?? 0,
@@ -581,7 +581,7 @@ async function handleGetGoogleCallback(request: Request, env: Env): Promise<Resp
       // 7. First time authentication: just upgrade session record to authenticated
       if (!sAnon) {
         await env.DB.prepare(
-          "INSERT INTO user_sessions (session_id, clerk_user_id, stamina, max_stamina, last_recovery_time) VALUES (?, ?, 80, 80, ?)"
+          "INSERT INTO user_sessions (session_id, clerk_user_id, stamina, max_stamina, last_recovery_time, souls) VALUES (?, ?, 60, 60, ?, 300)"
         ).bind(sessionId, googleUserId, Date.now()).run();
       } else {
         await env.DB.prepare(
@@ -651,6 +651,41 @@ export default {
       targetUrl.hostname = 'gene46.net';
       targetUrl.protocol = 'https:';
       return Response.redirect(targetUrl.toString(), 301);
+    }
+
+    // Explicitly serve ads.txt to ensure AdSense crawler reliability
+    if (url.pathname === '/ads.txt') {
+      return new Response('google.com, pub-3834095799856701, DIRECT, f008240113532959\n', {
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+          'Access-Control-Allow-Origin': '*'
+        }
+      });
+    }
+
+    // Explicitly serve robots.txt to ensure crawler compliance
+    if (url.pathname === '/robots.txt') {
+      return new Response('User-agent: *\nAllow: /\nSitemap: https://gene46.net/sitemap.xml\n', {
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600'
+        }
+      });
+    }
+
+    // Explicitly serve sitemap.xml to ensure Search Console parses it correctly as XML
+    if (url.pathname === '/sitemap.xml') {
+      const response = await env.ASSETS.fetch(request);
+      if (response.status === 200) {
+        return new Response(response.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/xml; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600'
+          }
+        });
+      }
     }
 
     // Custom Social Media UTM Redirects
@@ -798,10 +833,17 @@ export default {
 
       let response = await env.ASSETS.fetch(request);
       
-      // SPA routing fallback: if the asset is not found and it's a client-side route, serve index.html
+      // SPA routing fallback: if asset not found on a non-API path
       if (response.status === 404 && !url.pathname.startsWith('/api/')) {
-        const indexRequest = new Request(new URL('/index.html', request.url), request);
-        response = await env.ASSETS.fetch(indexRequest);
+        const hasFileExtension = /\.[a-zA-Z0-9]+$/.test(url.pathname);
+        if (hasFileExtension) {
+          // Unknown file (e.g. missing image, wrong path) — return genuine 404
+          return new Response('Not Found', { status: 404 });
+        } else {
+          // Unknown SPA path (e.g. /tiktok, /instagram) — redirect to root
+          // This prevents Google from treating these as "alternate pages with canonical"
+          return Response.redirect('https://gene46.net/', 301);
+        }
       }
       
       return response;
@@ -830,21 +872,35 @@ async function handleGetGeo(request: Request, env: Env): Promise<Response> {
 // GET /api/threads
 // Ranking: Hacker News-style hybrid score = (total_swipes + 1) / (age_hours + 2)^1.5
 // New projects appear near top by default; active ones stay visible; all decay over time.
-// Uses denormalized total_swipes/current_generation on threads table to avoid expensive JOIN with specimens.
+// Uses denormalized total_swipes, current_generation, and preview_dna on threads table.
+// Falls back to the two-step correlated subquery if preview_dna is NULL.
 async function handleGetThreads(request: Request, env: Env): Promise<Response> {
   const { results } = await env.DB.prepare(
     `SELECT
        t.id, t.name, t.type, t.creator_session_id, t.created_at,
        t.current_generation AS generation, t.total_swipes,
-       s.dna AS preview_dna
+       COALESCE(
+         t.preview_dna,
+         (
+           SELECT s.dna
+           FROM specimens s
+           WHERE s.thread_id = t.id
+             AND s.generation = (
+               SELECT s2.generation
+               FROM specimens s2
+               WHERE s2.thread_id = t.id
+                 AND s2.status = 'active'
+                 AND s2.is_honeypot = 0
+               ORDER BY s2.generation DESC
+               LIMIT 1
+             )
+             AND s.status = 'active'
+             AND s.is_honeypot = 0
+           ORDER BY s.is_representative DESC, s.likes_count DESC
+           LIMIT 1
+         )
+       ) AS preview_dna
      FROM threads t
-     LEFT JOIN (
-       SELECT thread_id, dna
-       FROM specimens
-       WHERE status = 'active' AND is_honeypot = 0
-       GROUP BY thread_id
-       HAVING generation = MAX(generation)
-     ) s ON s.thread_id = t.id
      ORDER BY
        (t.total_swipes + 1.0)
        / exp(1.5 * log(
@@ -904,22 +960,7 @@ async function handlePostThread(
     });
   }
 
-  // 1. Insert Thread. Older D1 databases may not have line_count yet, so keep creation backward compatible.
-  const lineCountColumnExists = type === 'line' ? await hasThreadsLineCountColumn(env.DB) : false;
-  await env.DB.prepare(
-    type === 'line' && lineCountColumnExists
-      ? "INSERT INTO threads (id, name, type, creator_session_id, created_at, line_count) VALUES (?, ?, ?, ?, ?, ?)"
-      : "INSERT INTO threads (id, name, type, creator_session_id, created_at) VALUES (?, ?, ?, ?, ?)"
-  ).bind(
-    threadId,
-    name,
-    type,
-    sessionId || null,
-    nowStr,
-    ...(type === 'line' && lineCountColumnExists ? [lineCountValue] : [])
-  ).run();
-
-  // 2. Generate 100 specimens for Gen 0 (97 random or mutated, 3 honeypots)
+  // 1. Generate 100 specimens for Gen 0 (3 honeypots, 97 random or mutated)
   const specimensPool = [];
   for (let i = 0; i < 100; i++) {
     const specimenId = `${type}_${crypto.randomUUID()}`;
@@ -945,6 +986,25 @@ async function handlePostThread(
     }
     specimensPool.push({ id: specimenId, dna, isHoneypot });
   }
+
+  const initialPreviewSpecimen = specimensPool.find(item => item.isHoneypot === 0);
+  const initialPreviewDna = initialPreviewSpecimen ? JSON.stringify(initialPreviewSpecimen.dna) : null;
+
+  // 2. Insert Thread. Older D1 databases may not have line_count yet, so keep creation backward compatible.
+  const lineCountColumnExists = type === 'line' ? await hasThreadsLineCountColumn(env.DB) : false;
+  await env.DB.prepare(
+    type === 'line' && lineCountColumnExists
+      ? "INSERT INTO threads (id, name, type, creator_session_id, created_at, preview_dna, line_count) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      : "INSERT INTO threads (id, name, type, creator_session_id, created_at, preview_dna) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(
+    threadId,
+    name,
+    type,
+    sessionId || null,
+    nowStr,
+    initialPreviewDna,
+    ...(type === 'line' && lineCountColumnExists ? [lineCountValue] : [])
+  ).run();
 
   // 最初の20件（ハニーポット3件含む、初期スワイプ表示用）を同期的にインサート
   const firstChunk = specimensPool.slice(0, 20);
@@ -1024,9 +1084,9 @@ async function handleGetCards(
     "UPDATE specimens SET assigned_session_id = NULL, assigned_at = NULL WHERE thread_id = ? AND assigned_session_id IS NOT NULL AND assigned_at < ?"
   ).bind(threadId, twentyMinutesAgo).run();
 
-  // 1. Get the current active generation
+  // 1. Get the current active generation (uses idx_specimens_thread_gen_status without scanning archived rows)
   const currentGenRow = await env.DB.prepare(
-    "SELECT MAX(generation) as gen FROM specimens WHERE thread_id = ? AND status = 'active'"
+    "SELECT generation as gen FROM specimens WHERE thread_id = ? AND status = 'active' ORDER BY generation DESC LIMIT 1"
   ).bind(threadId).first<{ gen: number | null }>();
 
   const currentGen = currentGenRow?.gen ?? 0;
@@ -1149,7 +1209,7 @@ async function handlePostSwipe(request: Request, env: Env, session: { session_id
 
   if (!userSession) {
     await env.DB.prepare(
-      "INSERT INTO user_sessions (session_id, daily_swipes, bot_flag, last_swipe_at) VALUES (?, 1, 0, ?)"
+      "INSERT INTO user_sessions (session_id, daily_swipes, bot_flag, last_swipe_at, stamina, max_stamina, souls) VALUES (?, 1, 0, ?, 60, 60, 300)"
     ).bind(sessionId, nowStr).run();
     userSession = { session_id: sessionId, daily_swipes: 1, bot_flag: 0, last_swipe_at: nowStr };
   } else {
@@ -1281,7 +1341,7 @@ async function handlePostSwipeBulk(
 
   if (!userSession) {
     await env.DB.prepare(
-      "INSERT INTO user_sessions (session_id, daily_swipes, bot_flag, last_swipe_at) VALUES (?, ?, 0, ?)"
+      "INSERT INTO user_sessions (session_id, daily_swipes, bot_flag, last_swipe_at, stamina, max_stamina, souls) VALUES (?, ?, 0, ?, 60, 60, 300)"
     ).bind(sessionId, swipes.length, nowStr).run();
     userSession = { session_id: sessionId, daily_swipes: swipes.length, bot_flag: 0, last_swipe_at: nowStr };
   } else {
@@ -1446,7 +1506,8 @@ async function handleGetThreadHistory(request: Request, env: Env): Promise<Respo
     });
   }
 
-  // Read precomputed history snapshots instead of scanning archived specimens. Filter to 100-gen intervals for client performance.
+  // Read precomputed history snapshots instead of scanning archived specimens.
+  // Only surface every 100 generations in the public history view.
   const { results } = await env.DB.prepare(
     `SELECT generation, specimen_id AS id, dna, likes_count, nopes_count
      FROM thread_history
@@ -1454,13 +1515,42 @@ async function handleGetThreadHistory(request: Request, env: Env): Promise<Respo
      ORDER BY generation DESC`
   ).bind(threadId).all<{ id: string; generation: number; dna: string; likes_count: number; nopes_count: number }>();
 
-  const history = results.map(row => ({
+  let history = results.map(row => ({
     id: row.id,
     generation: row.generation,
     dna: JSON.parse(row.dna),
     likes_count: row.likes_count,
     nopes_count: row.nopes_count
   }));
+
+  // If the current generation is a milestone (multiple of 100) and hasn't evolved yet,
+  // it won't be in thread_history. Dynamically fetch the current representative specimen to show it.
+  const thread = await env.DB.prepare(
+    "SELECT current_generation FROM threads WHERE id = ?"
+  ).bind(threadId).first<{ current_generation: number }>();
+
+  if (thread && thread.current_generation % 100 === 0) {
+    const alreadyHasIt = history.some(item => item.generation === thread.current_generation);
+    if (!alreadyHasIt) {
+      const currentRep = await env.DB.prepare(
+        `SELECT id, dna, likes_count, nopes_count
+         FROM specimens
+         WHERE thread_id = ? AND generation = ?
+         ORDER BY likes_count DESC, id ASC
+         LIMIT 1`
+      ).bind(threadId, thread.current_generation).first<{ id: string; dna: string; likes_count: number; nopes_count: number }>();
+
+      if (currentRep) {
+        history.unshift({
+          id: currentRep.id,
+          generation: thread.current_generation,
+          dna: JSON.parse(currentRep.dna),
+          likes_count: currentRep.likes_count,
+          nopes_count: currentRep.nopes_count
+        });
+      }
+    }
+  }
 
   return new Response(JSON.stringify({ history }), {
     headers: { 'Content-Type': 'application/json', ...corsHeaders() }
@@ -1642,15 +1732,15 @@ async function handlePostStaminaSync(
     // If session doesn't exist, create it and grant the login bonus immediately
     const now = Date.now();
     loginBonusAwarded = { souls: 10 };
-    const initialSouls = (clientState.souls ?? 0) + 10;
+    const initialSouls = (clientState.souls ?? 300) + 10;
     const initialSoulsVersion = (clientState.soulsVersion ?? 0) + 1;
 
     await env.DB.prepare(
       "INSERT INTO user_sessions (session_id, stamina, max_stamina, last_recovery_time, souls, souls_version, stamina_speed_level, last_login_bonus_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(
       sessionId,
-      clientState.stamina ?? 80,
-      clientState.maxStamina ?? 80,
+      clientState.stamina ?? 60,
+      clientState.maxStamina ?? 60,
       clientState.lastRecoveryTime ?? now,
       initialSouls,
       initialSoulsVersion,
@@ -1659,8 +1749,8 @@ async function handlePostStaminaSync(
     ).run();
     
     serverRow = {
-      stamina: clientState.stamina ?? 80,
-      max_stamina: clientState.maxStamina ?? 80,
+      stamina: clientState.stamina ?? 60,
+      max_stamina: clientState.maxStamina ?? 60,
       lifetime_swipes: clientState.lifetimeSwipes ?? 0,
       last_recovery_time: clientState.lastRecoveryTime ?? now,
       souls: initialSouls,
@@ -1676,7 +1766,7 @@ async function handlePostStaminaSync(
     // Check if the user is eligible for a login bonus today (JST)
     if (serverRow.last_login_bonus_date !== todayJST) {
       loginBonusAwarded = { souls: 10 };
-      serverRow.souls = (serverRow.souls ?? 0) + 10;
+      serverRow.souls = (serverRow.souls ?? 300) + 10;
       serverRow.souls_version = (serverRow.souls_version ?? 0) + 1;
       serverRow.last_login_bonus_date = todayJST;
 
@@ -1690,11 +1780,11 @@ async function handlePostStaminaSync(
   const clientSoulsVersion = clientState.soulsVersion ?? 0;
 
   const clientParsed: GameState = {
-    stamina: clientState.stamina ?? 80,
-    maxStamina: clientState.maxStamina ?? 80,
+    stamina: clientState.stamina ?? 60,
+    maxStamina: clientState.maxStamina ?? 60,
     lifetimeSwipes: clientState.lifetimeSwipes ?? 0,
     lastRecoveryTime: clientState.lastRecoveryTime ?? Date.now(),
-    souls: clientState.souls ?? 0,
+    souls: clientState.souls ?? 300,
     isAdFree: clientState.isAdFree ?? false,
     outs: clientState.outs ?? 0,
     lastOutRecoveryTime: clientState.lastOutRecoveryTime ?? 0,
@@ -1703,11 +1793,11 @@ async function handlePostStaminaSync(
   };
 
   const serverParsed: GameState = {
-    stamina: serverRow.stamina ?? 80,
-    maxStamina: serverRow.max_stamina ?? 80,
+    stamina: serverRow.stamina ?? 60,
+    maxStamina: serverRow.max_stamina ?? 60,
     lifetimeSwipes: serverRow.lifetime_swipes ?? 0,
     lastRecoveryTime: serverRow.last_recovery_time ?? Date.now(),
-    souls: serverRow.souls ?? 0,
+    souls: serverRow.souls ?? 300,
     isAdFree: (serverRow.is_ad_free ?? 0) === 1,
     outs: serverRow.outs ?? 0,
     lastOutRecoveryTime: serverRow.last_out_recovery_time ?? 0,

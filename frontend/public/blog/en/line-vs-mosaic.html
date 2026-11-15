@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Line Art vs. Mosaic: DNA Structure in gene46 Compared | gene46 Blog</title>
+  <meta name="description" content="A technical comparison of the two art generation models in gene46: Bézier-curve Line Art DNA vs. CPPN-based Mosaic DNA — how they're encoded, how they evolve differently, and which to choose.">
+  <meta name="keywords" content="gene46, line art, mosaic, CPPN, Bézier curve, DNA encoding, generative art comparison, genetic algorithm">
+  <link rel="canonical" href="https://gene46.net/blog/en/line-vs-mosaic.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/blog/line-vs-mosaic.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/line-vs-mosaic.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse;margin:20px 0}th,td{padding:10px 14px;border:1px solid rgba(255,255,255,0.08);text-align:left;font-size:0.9rem}th{background:rgba(168,85,247,0.1);color:#f1f5f9}
+    ul,ol{padding-left:22px}li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/" style="color:#64748b;">Home</a> &gt;
+      <a href="/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">Line Art vs. Mosaic</span>
+    </div>
+    <a href="/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/blog/line-vs-mosaic.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>Line Art vs. Mosaic<br>— DNA Structure in gene46 Compared</h1>
+    <div class="meta">Published: July 22, 2026 | Category: Technical Deep Dive</div>
+
+    <article>
+      <p>gene46 offers two fundamentally different generative art modes: <strong>Line Art</strong> and <strong>Mosaic</strong>. Both use Genetic Algorithms to evolve visual patterns — but their underlying DNA structures, rendering approaches, and evolutionary dynamics are completely different.</p>
+      <p>Understanding these differences will help you choose the right mode for your creative goals and deploy better selection strategies in each.</p>
+
+      <h2>1. Quick Comparison</h2>
+      <table>
+        <tr><th>Feature</th><th>Line Art</th><th>Mosaic</th></tr>
+        <tr><td>DNA type</td><td>Bézier curve parameters</td><td>CPPN (neural function network)</td></tr>
+        <tr><td>Rendering</td><td>Vector curves on canvas</td><td>Per-pixel mathematical function</td></tr>
+        <tr><td>Visual style</td><td>Flowing, organic, geometric lines</td><td>Fractal-like, symmetric, dense patterns</td></tr>
+        <tr><td>Evolution speed</td><td>Fast — visible change Gen 1–5</td><td>Slower — complexity builds over Gen 10+</td></tr>
+        <tr><td>Stagnation risk</td><td>Lower</td><td>Higher</td></tr>
+        <tr><td>Surprise potential</td><td>Moderate</td><td>High — stunning unexpected patterns</td></tr>
+      </table>
+
+      <h2>2. Line Art Mode: Bézier Curve DNA</h2>
+      <p>In Line Art mode, each individual is defined by an array of parameters describing multiple Bézier curves:</p>
+      <ul>
+        <li><strong>Control points:</strong> X, Y coordinates of the start, end, and control points of each curve.</li>
+        <li><strong>Stroke width:</strong> The thickness of each line.</li>
+        <li><strong>Color:</strong> RGBA values and gradient endpoints for each stroke.</li>
+        <li><strong>Opacity:</strong> Blending and transparency values.</li>
+      </ul>
+
+      <div class="card">
+        <h3>Example DNA Array (simplified)</h3>
+        <p style="font-family:monospace;font-size:0.85rem;color:#a5b4fc;">
+          [0.23, 0.71, 0.45, 0.89, 0.12, 0.56, // curve 1 control points<br>
+          &nbsp;2.3, // stroke width<br>
+          &nbsp;0.8, 0.2, 1.0, 0.6, // RGBA start color<br>
+          &nbsp;0.1, 0.9, 0.5, 0.4, // RGBA end color<br>
+          &nbsp;...]
+        </p>
+      </div>
+
+      <p>Crossover mixes these parameters between parents, producing children with hybrid curve shapes and color combinations. The continuous, intuitive nature of these parameters means small mutations produce visually small changes — evolution is smooth and predictable.</p>
+
+      <h2>3. Mosaic Mode: CPPN DNA</h2>
+      <p>Mosaic mode uses a <strong>Compositional Pattern Producing Network (CPPN)</strong> — a mathematical function network that takes pixel coordinates (x, y) as input and outputs an RGBA color value. Every pixel on screen is computed by evaluating this function:</p>
+
+      <div class="card">
+        <p style="font-family:monospace;font-size:0.85rem;color:#a5b4fc;">
+          f(x, y) → (R, G, B, A)<br><br>
+          Where f is a composition of:<br>
+          sin(w₁·x + w₂·y + b₁) ·<br>
+          tanh(w₃·sin(x) + w₄·cos(y) + b₂) ·<br>
+          ...
+        </p>
+      </div>
+
+      <p>The DNA encodes the weights (w₁, w₂...), biases (b₁, b₂...), and the choice of activation functions (sin, cos, tanh, sigmoid) at each node in the network. The CPPN architecture is inspired by Stanley &amp; Miikkulainen's 2007 research on <em>Picbreeder</em>.</p>
+
+      <h3>Why Mosaic Patterns Are Naturally Symmetric</h3>
+      <p>Many CPPN activation functions (particularly sin and cos) are symmetric or periodic. When applied to pixel coordinates, this naturally produces symmetric and tiling patterns — explaining why Mosaic art often looks crystalline or fractal.</p>
+
+      <h2>4. Evolutionary Dynamics: Key Differences</h2>
+
+      <h3>Line Art Evolution</h3>
+      <ul>
+        <li>Progress is visible from Generation 1.</li>
+        <li>Each parameter change corresponds to an intuitive visual change (move a point, shift a color).</li>
+        <li>Stagnation is less common — the parameter space is well-connected.</li>
+        <li>Best for: flowing, minimalist, illustrative aesthetics.</li>
+      </ul>
+
+      <h3>Mosaic Evolution</h3>
+      <ul>
+        <li>Early generations (1–5) often look like random noise.</li>
+        <li>Real structure emerges around Generation 8–15.</li>
+        <li>Mutations can have unpredictable large effects (one weight change → completely different global pattern).</li>
+        <li>Stagnation is more common — fork aggressively.</li>
+        <li>Best for: complex, psychedelic, deeply textured patterns.</li>
+      </ul>
+
+      <h2>5. Which Should You Choose?</h2>
+      <ul>
+        <li><strong>Choose Line Art</strong> if you want predictable, controlled evolution and elegant, minimal results. Great for beginners.</li>
+        <li><strong>Choose Mosaic</strong> if you want surprising, complex, deeply textured results and don't mind slower, less predictable evolution. Great for experienced players seeking novel patterns.</li>
+        <li><strong>Play both</strong> — they evolve toward fundamentally different aesthetic spaces and are both worth exploring deeply.</li>
+      </ul>
+
+      <div class="card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(168,85,247,0.15);">
+        <h3 style="margin-top:0;font-size:1.05rem;">📚 References</h3>
+        <ul style="font-size:0.85rem;color:#94a3b8;margin-bottom:0;">
+          <li>Stanley, K.O. &amp; Miikkulainen, R. (2007), <em>Compositional Pattern Producing Networks</em>, Genetic Programming and Evolvable Machines</li>
+          <li>Secretan, J. et al. (2011), <em>Picbreeder: A Case Study in Collaborative Evolutionary Exploration of Design Space</em>, Evolutionary Computation</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/blog/en/generative-art.html">Generative Art &amp; Biological Evolution: The Fusion</a></li>
+          <li>👉 <a href="/blog/en/breeding-tips.html">Tips for Cultivating Beautiful Generative Art</a></li>
+          <li>👉 <a href="/blog/en/ga-basics.html">What is a Genetic Algorithm?</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p><a href="/">Back to App</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/contact.html">Contact</a></p>
+    </footer>
+  </div>
+</body>
+</html>

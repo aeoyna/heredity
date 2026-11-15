@@ -71,9 +71,9 @@ export async function evolveThread(
   representativeCardId?: string | null,
   runAsync?: (promise: Promise<any>) => void
 ): Promise<{ currentGen: number; nextGen: number }> {
-  // 1. Get the current active generation
+  // 1. Get the current active generation (uses idx_specimens_thread_gen_status without scanning archived rows)
   const currentGenRow = await db.prepare(
-    "SELECT MAX(generation) as gen FROM specimens WHERE thread_id = ? AND status = 'active'"
+    "SELECT generation as gen FROM specimens WHERE thread_id = ? AND status = 'active' ORDER BY generation DESC LIMIT 1"
   ).bind(threadId).first<{ gen: number | null }>();
 
   const currentGen = currentGenRow?.gen ?? 0;
@@ -246,12 +246,28 @@ export async function evolveThread(
       "INSERT INTO specimens (id, thread_id, generation, dna, likes_count, nopes_count, is_honeypot, is_representative, status) VALUES (?, ?, ?, ?, 0, 0, ?, 0, 'active')"
     ).bind(id, threadId, nextGen, dnaStr, item.isHoneypot);
   });
-  await db.batch(initialStatements);
 
-  // Update denormalized current_generation on threads table
-  await db.prepare(
-    "UPDATE threads SET current_generation = ? WHERE id = ?"
-  ).bind(nextGen, threadId).run();
+  // Update denormalized current_generation and preview_dna atomically in the same batch
+  const updateThreadStatement = db.prepare(`
+    UPDATE threads
+    SET current_generation = ?,
+        preview_dna = COALESCE(
+          (
+            SELECT s.dna
+            FROM specimens s
+            WHERE s.thread_id = ?
+              AND s.generation = ?
+              AND s.status = 'active'
+              AND s.is_honeypot = 0
+            ORDER BY s.is_representative DESC, s.likes_count DESC
+            LIMIT 1
+          ),
+          preview_dna
+        )
+    WHERE id = ?
+  `).bind(nextGen, threadId, nextGen, threadId);
+
+  await db.batch([...initialStatements, updateThreadStatement]);
 
   // 3. 残りの80件と現世代のアーカイブ/削除を非同期でバッチ処理
   const asyncInsertTask = (async () => {
@@ -279,18 +295,26 @@ export async function evolveThread(
         AND is_honeypot = 0
     `).bind(new Date().toISOString(), threadId, currentGen).run();
 
-    // 全インサート後に現世代をアーカイブまたは削除
+    // 全インサート後に現世代を削除
     await db.prepare(
       "DELETE FROM specimens WHERE thread_id = ? AND generation = ?"
     ).bind(threadId, currentGen).run();
 
     // 4. セルフクリーニング対策 (データベースが肥大化して容量オーバーになるのを恒久的に防ぐ)
-    // 4.1. 過去の残存個体や、何らかの原因で残った古い世代(現世代の2世代以上前)の不要個体を完全削除
-    await db.prepare(`
-      DELETE FROM specimens
-      WHERE status = 'archived'
-         OR generation < (SELECT current_generation FROM threads WHERE id = specimens.thread_id) - 1
-    `).run();
+    // 4.1. 過去の残存個体や、何らかの原因で残った古い世代(現世代の2世代以上前)の不要個体を安全にバッチ削除
+    try {
+      await db.prepare(`
+        DELETE FROM specimens
+        WHERE id IN (
+          SELECT id FROM specimens
+          WHERE thread_id = ?
+            AND (status = 'archived' OR generation < ? - 1)
+          LIMIT 1000
+        )
+      `).bind(threadId, nextGen).run();
+    } catch (cleanupErr) {
+      console.error(`Cleanup error for thread ${threadId}:`, cleanupErr);
+    }
 
     // 4.2. 30日以上スワイプしていない、Clerk未登録のアノニマス(ゲスト)セッションデータを自動削除
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();

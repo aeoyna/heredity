@@ -4,9 +4,10 @@ import { ShieldAlert, Zap } from 'lucide-react';
 interface NoiseCardProps {
   className?: string;
   requiredSwipe?: 'like' | 'nope';
+  lang?: 'ja' | 'en';
 }
 
-export const NoiseCard: React.FC<NoiseCardProps> = ({ className = '', requiredSwipe }) => {
+export const NoiseCard: React.FC<NoiseCardProps> = ({ className = '', requiredSwipe, lang }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -64,12 +65,14 @@ export const NoiseCard: React.FC<NoiseCardProps> = ({ className = '', requiredSw
       <div className="flex items-center justify-between z-10 border-b border-gray-900/60 pb-3">
         <div className="flex items-center gap-1.5">
           <span className="bg-purple-950/70 text-purple-400 text-[8px] font-extrabold px-1.5 py-0.5 rounded border border-purple-900/30 uppercase tracking-widest">
-            Glitch
+            {lang === 'ja' ? 'グリッチ' : 'Glitch'}
           </span>
-          <span className="text-gray-500 text-[9px] font-bold tracking-wide">Specimen Noise</span>
+          <span className="text-gray-500 text-[9px] font-bold tracking-wide">
+            {lang === 'ja' ? '標本ノイズ' : 'Specimen Noise'}
+          </span>
         </div>
         <div className="flex items-center gap-1 text-[8px] text-gray-600 font-bold tracking-wider uppercase">
-          <span>Signal Intercepted</span>
+          <span>{lang === 'ja' ? 'シグナル傍受' : 'Signal Intercepted'}</span>
           <div className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping" />
         </div>
       </div>
@@ -91,21 +94,23 @@ export const NoiseCard: React.FC<NoiseCardProps> = ({ className = '', requiredSw
         
         <div className="space-y-2 flex flex-col items-center">
           <h3 className="text-xs font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-purple-100 to-indigo-300 uppercase tracking-widest">
-            MUTATION NOISE
+            {lang === 'ja' ? '突然変異ノイズ' : 'MUTATION NOISE'}
           </h3>
-          <p className="text-[9.5px] text-gray-500 leading-relaxed max-w-[220px] mb-1">
-            This specimen is corrupted by evolutionary static. Swipe in the directed direction to bypass.
+          <p className="text-[9.5px] text-gray-500 leading-relaxed max-w-[220px] mb-1 font-medium">
+            {lang === 'ja' 
+              ? 'この個体は進化ノイズによって破損しています。指示された方向にスワイプして回避してください。' 
+              : 'This specimen is corrupted by evolutionary static. Swipe in the directed direction to bypass.'}
           </p>
           
           {requiredSwipe === 'like' ? (
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black tracking-widest uppercase shadow-[0_0_12px_rgba(16,185,129,0.2)] animate-pulse">
-              <span>Swipe Right (Like)</span>
+              <span>{lang === 'ja' ? '右スワイプ (っぽい)' : 'Swipe Right (Like)'}</span>
               <span className="text-xs font-black">→</span>
             </div>
           ) : (
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-500/10 border border-pink-500/30 text-pink-400 text-[10px] font-black tracking-widest uppercase shadow-[0_0_12px_rgba(244,63,94,0.2)] animate-pulse">
               <span className="text-xs font-black">←</span>
-              <span>Swipe Left (Nope)</span>
+              <span>{lang === 'ja' ? '左スワイプ (ぽくない)' : 'Swipe Left (Nope)'}</span>
             </div>
           )}
         </div>
@@ -115,7 +120,11 @@ export const NoiseCard: React.FC<NoiseCardProps> = ({ className = '', requiredSw
       <div className="z-10 mt-auto border-t border-gray-900/40 pt-4 flex flex-col gap-2">
         <div className="flex items-center justify-center text-[8px] text-gray-600 font-bold px-1 gap-1.5 uppercase tracking-wider">
           <Zap className="w-3 h-3 text-purple-500/80" />
-          <span>Bypass by purchasing AdFree Pass in Shop</span>
+          <span>
+            {lang === 'ja' 
+              ? 'ショップで「広告非表示パス」を購入してスキップできます' 
+              : 'Bypass by purchasing AdFree Pass in Shop'}
+          </span>
         </div>
       </div>
 
