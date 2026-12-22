@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What is a Genetic Algorithm (GA)? How It Works &amp; Core Processes | gene46 Blog</title>
+  <meta name="description" content="A deep dive into Genetic Algorithms: from origins in Darwin's natural selection to encoding, fitness evaluation, crossover, and mutation — explained through the lens of gene46's swipe evolution simulator.">
+  <meta name="keywords" content="genetic algorithm, GA, natural selection, crossover, mutation, AI evolution, gene46, generative art, evolutionary computation">
+  <link rel="canonical" href="https://gene46.net/gene46/blog/en/ga-basics.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/ga-basics.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/ga-basics.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    ul,ol{padding-left:22px}
+    li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/gene46/" style="color:#64748b;">Home</a> &gt;
+      <a href="/gene46/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">What is a Genetic Algorithm?</span>
+    </div>
+
+    <a href="/gene46/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/gene46/blog/ga-basics.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>What is a Genetic Algorithm (GA)?<br>How It Works &amp; Core Processes</h1>
+    <div class="meta">Published: July 5, 2026 | Category: Algorithm Fundamentals</div>
+
+    <article>
+      <p>In modern computer science and artificial intelligence, researchers use many computational models to solve <strong>optimization problems</strong> — finding the best answer among vast numbers of possibilities. One of the most unique and powerful approaches is the <strong>Genetic Algorithm (GA)</strong>, which mimics billions of years of biological evolution directly on a computer.</p>
+
+      <p>This article explains genetic algorithms from their origins, through encoding, fitness evaluation, selection, crossover, and mutation — and how these processes power the evolutionary generative-art simulator <strong>gene46</strong>.</p>
+
+      <h2>1. Origins: Darwin's Survival of the Fittest</h2>
+      <p>Genetic Algorithms were pioneered in the 1970s by <strong>Professor John Holland</strong> at the University of Michigan, inspired by Charles Darwin's theory of <em>natural selection</em>.</p>
+      <p>In nature, organisms best adapted to their environment survive, passing their superior DNA to offspring. Through generations of recombination and mutation, species gradually optimize their body structures to match their environment. GAs translate this generational adaptation process into a mathematical model for solving hard optimization problems.</p>
+      <p>Traditional mathematical optimization methods (like gradient descent) require smooth, differentiable functions — a severe limitation. GAs, by contrast, thrive on problems that are impossible to express in clean equations: combinatorial explosions, subjective evaluations, and multi-modal search landscapes.</p>
+
+      <h2>2. Encoding: Representing Solutions as DNA</h2>
+      <p>Before a GA can run, the problem's parameters must be encoded — represented like biological DNA. This is called <strong>encoding</strong>.</p>
+      <p>Classic GA textbooks use binary strings of 0s and 1s. Modern applications more often use <strong>real-valued encoding</strong>, where each gene is a floating-point number in an array.</p>
+
+      <div class="card">
+        <h3>Encoding in gene46</h3>
+        <p>In gene46, the geometric patterns and color gradients drawn on screen are encoded as DNA arrays:</p>
+        <ul>
+          <li><strong>Line Art DNA:</strong> Bézier curve control point coordinates (X, Y), line thickness, and RGBA gradient values — dozens of real-valued parameters forming one individual's genome.</li>
+          <li><strong>Mosaic DNA:</strong> A mathematical function network (CPPN) that maps pixel coordinates to RGBA color values. The weights and structure of sin/cos/tanh functions are evolved, producing fractal-like abstract patterns.</li>
+        </ul>
+      </div>
+
+      <h2>3. The Four Core Elements of a GA</h2>
+      <p>After creating an initial population, GAs repeatedly cycle through <em>evaluation → selection → crossover → mutation</em>. This cycle is called a <strong>generation loop</strong>.</p>
+
+      <h3>Step 1: Initial Population</h3>
+      <p>Create multiple individuals with random DNA. The total number of individuals is the <strong>population size</strong> — typically 50 to 200. In gene46, each generation contains exactly <strong>100 individuals</strong>. This is Generation 0, the evolutionary starting line.</p>
+
+      <h3>Step 2: Fitness Evaluation</h3>
+      <p>Measure how well each individual solves the target problem, producing a <strong>fitness score</strong>.</p>
+      <p>For standard optimization problems (route planning, structural design), a mathematical fitness function automatically scores each individual. But when evaluating "beauty" or "preference" — as in gene46 — no formula works. This is called <strong>Interactive Genetic Algorithm (IGA)</strong>: the user's swipe decisions (right = keep, left = eliminate) directly determine fitness.</p>
+
+      <h3>Step 3: Selection &amp; Elimination</h3>
+      <p>Based on fitness scores, select the "parent" individuals who pass their DNA to the next generation. Higher-fitness individuals are more likely to be chosen; lower-fitness ones are eliminated. Common selection strategies include:</p>
+      <ul>
+        <li><strong>Roulette-wheel selection:</strong> Each individual is chosen proportional to its fitness. High-fitness individuals have higher odds, but low-fitness ones retain a small chance.</li>
+        <li><strong>Tournament selection:</strong> Pick a random subset, then select the best individual from that subset.</li>
+        <li><strong>Elitism:</strong> The top-performing individuals are copied unchanged into the next generation, preserving the best solutions discovered so far.</li>
+      </ul>
+
+      <h3>Step 4: Crossover</h3>
+      <p>Combine the DNA of two selected parents to create new child individuals — the core process for inheriting and merging the strengths of both parents:</p>
+      <ul>
+        <li><strong>Single-point crossover:</strong> Cut both DNA strings at one point and swap the tails.</li>
+        <li><strong>Two-point crossover:</strong> Two cut points, swapping the middle segment.</li>
+        <li><strong>Real-valued crossover (BLX-α, etc.):</strong> Blend parent values arithmetically, sampling child values from within (and slightly beyond) the range between parents — allowing smooth blending of visual traits.</li>
+      </ul>
+
+      <h3>Step 5: Mutation</h3>
+      <p>Running crossover alone causes the population to converge on its parents' DNA range, eventually stagnating. To prevent this, a small random change is introduced in the genome at a low probability (typically 1–10%). This is <strong>mutation</strong>.</p>
+      <p>Mutation injects brand-new shapes and color variations that no parent possessed, preventing evolutionary stagnation and maintaining diversity.</p>
+
+      <h2>4. Why Are Genetic Algorithms So Powerful?</h2>
+      <p>GA's greatest strength is the ability to search complex, non-smooth landscapes for optimal solutions.</p>
+      <p>Imagine searching for a mountain's summit (the optimal solution). Gradient descent only reads the local slope and climbs step by step — but in a range with many peaks, it gets stuck on the nearest hilltop, mistaking it for the world's highest point (the <strong>local optima trap</strong>).</p>
+      <p>A GA instead deploys 100 explorers across the entire landscape simultaneously, comparing their positions and concentrating new explorers near the highest ones — while occasionally parachuting new explorers to completely random locations (mutation). This combination of <em>parallel cooperative search</em> and <em>random leaps</em> is exactly what lets GAs tackle problems that defeat conventional methods.</p>
+
+      <h2>5. Summary &amp; How to Experience It in gene46</h2>
+      <p>Genetic Algorithms recreate the drama of biological evolution — trial, selection, and adaptation — inside a computer. They are among the most fascinating tools in computer science.</p>
+      <p>Every time you swipe in gene46, millions of parameter calculations run behind the scenes. Your swipe decisions act as the selective pressure, driving the art toward ever-more-refined geometric beauty across generations. Play with that process in mind — and watch evolution happen in real time.</p>
+
+      <div class="card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(168,85,247,0.15);">
+        <h3 style="margin-top:0;font-size:1.05rem;">📚 References</h3>
+        <ul style="font-size:0.85rem;color:#94a3b8;margin-bottom:0;">
+          <li>John H. Holland (1975), <em>Adaptation in Natural and Artificial Systems</em>, University of Michigan Press</li>
+          <li>David E. Goldberg (1989), <em>Genetic Algorithms in Search, Optimization, and Machine Learning</em>, Addison-Wesley</li>
+          <li><a href="https://en.wikipedia.org/wiki/Genetic_algorithm" target="_blank" rel="noopener noreferrer">Wikipedia: Genetic Algorithm</a></li>
+        </ul>
+      </div>
+
+      <div class="card" style="background:rgba(168,85,247,0.01);border:1px solid rgba(168,85,247,0.08);font-size:0.85rem;margin-top:40px;">
+        <h4 style="margin-top:0;color:#c084fc;">About the Author</h4>
+        <p style="margin-bottom:0;color:#94a3b8;"><strong>gene46 Development Team (GA Research Unit)</strong><br>
+        A project team researching and developing autonomous evolutionary generative art using Genetic Algorithms, working at the intersection of game development and computer science.</p>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/gene46/blog/en/crossover.html">The Crossover Mechanism: DNA Blending in Evolutionary Systems</a></li>
+          <li>👉 <a href="/gene46/blog/en/mutation.html">Why Mutation Matters: Diversity &amp; Evolution</a></li>
+          <li>👉 <a href="/gene46/blog/en/history-of-ga.html">A History of Genetic Algorithms: From Darwin to Holland</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p>
+        <a href="/gene46/">Back to App</a> |
+        <a href="/gene46/terms.html">Terms</a> |
+        <a href="/gene46/privacy.html">Privacy Policy</a> |
+        <a href="/gene46/contact.html">Contact</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

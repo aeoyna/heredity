@@ -436,7 +436,7 @@ async function handleGetGoogleCallback(request: Request, env: Env): Promise<Resp
   const firstColonIndex = state.indexOf(':');
   const sessionId = firstColonIndex === -1 ? state : state.substring(0, firstColonIndex);
   const redirectBack = firstColonIndex === -1 ? '' : state.substring(firstColonIndex + 1);
-  const fallbackUrl = redirectBack || url.origin;
+  const fallbackUrl = redirectBack || `${url.origin}/gene46/`;
 
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     return Response.redirect(`${fallbackUrl}?error=google_credentials_missing`, 302);
@@ -701,7 +701,7 @@ export default {
     const pathLower = url.pathname.toLowerCase();
     if (socialRedirects[pathLower]) {
       const source = socialRedirects[pathLower];
-      const targetUrl = new URL('/', request.url);
+      const targetUrl = new URL('/gene46/', request.url);
       targetUrl.searchParams.set('utm_source', source);
       targetUrl.searchParams.set('utm_medium', 'social');
       targetUrl.searchParams.set('utm_campaign', 'profile');
@@ -722,13 +722,20 @@ export default {
       };
       const source = nMapping[nParam.toLowerCase()];
       if (source) {
-        const targetUrl = new URL('/', request.url);
+        const targetUrl = new URL('/gene46/', request.url);
         targetUrl.searchParams.set('utm_source', source);
         targetUrl.searchParams.set('utm_medium', 'social');
         targetUrl.searchParams.set('utm_campaign', 'profile');
         
         return Response.redirect(targetUrl.toString(), 302);
       }
+    }
+
+    // Normalize /gene46 -> /gene46/ so relative paths and canonical URLs stay consistent
+    if (url.pathname === '/gene46') {
+      const targetUrl = new URL('/gene46/', request.url);
+      targetUrl.search = url.search;
+      return Response.redirect(targetUrl.toString(), 301);
     }
 
     // Handle CORS preflight
@@ -840,9 +847,12 @@ export default {
           // Unknown file (e.g. missing image, wrong path) — return genuine 404
           return new Response('Not Found', { status: 404 });
         } else {
-          // Unknown SPA path (e.g. /tiktok, /instagram) — redirect to root
+          // Unknown SPA path — redirect to game or portal root
           // This prevents Google from treating these as "alternate pages with canonical"
-          return Response.redirect('https://gene46.net/', 301);
+          const target = url.pathname.startsWith('/gene46')
+            ? 'https://gene46.net/gene46/'
+            : 'https://gene46.net/';
+          return Response.redirect(target, 301);
         }
       }
       
@@ -2010,8 +2020,8 @@ async function handlePostCreateCheckoutSession(
   });
 
   const requestUrl = new URL(request.url);
-  const successUrl = `${requestUrl.origin}/?payment=success&item=${item}`;
-  const cancelUrl = `${requestUrl.origin}/?payment=cancel`;
+  const successUrl = `${requestUrl.origin}/gene46/?payment=success&item=${item}`;
+  const cancelUrl = `${requestUrl.origin}/gene46/?payment=cancel`;
 
   let name = '';
   let amount = 0;

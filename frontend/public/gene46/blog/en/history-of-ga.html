@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A History of Genetic Algorithms — From Darwin to Holland | gene46 Blog</title>
+  <meta name="description" content="The complete history of Genetic Algorithms: Charles Darwin's natural selection, Alan Turing's learning machines, John Holland's formal theory, and the evolution of evolutionary computation to the present.">
+  <meta name="keywords" content="history of genetic algorithms, John Holland, evolutionary computation, Darwin, Turing, schema theorem, gene46">
+  <link rel="canonical" href="https://gene46.net/gene46/blog/en/history-of-ga.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/history-of-ga.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/history-of-ga.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    .timeline-item{border-left:3px solid rgba(168,85,247,0.4);padding-left:20px;margin-bottom:28px;position:relative}
+    .timeline-item::before{content:'';position:absolute;left:-7px;top:6px;width:11px;height:11px;background:#a855f7;border-radius:50%}
+    .year{color:#a855f7;font-weight:800;font-size:1.1rem;margin-bottom:4px}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    ul,ol{padding-left:22px}li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/gene46/" style="color:#64748b;">Home</a> &gt;
+      <a href="/gene46/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">History of Genetic Algorithms</span>
+    </div>
+    <a href="/gene46/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/gene46/blog/history-of-ga.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>A History of Genetic Algorithms<br>— From Darwin to Holland</h1>
+    <div class="meta">Published: July 20, 2026 | Category: History of Science</div>
+
+    <article>
+      <p>Genetic Algorithms are one of computing's most elegant ideas — and like many great ideas, they arose not from a single inventor's flash of genius, but from a decades-long conversation between biologists, mathematicians, and computer scientists. This is the story of how evolution became an algorithm.</p>
+
+      <h2>The Timeline</h2>
+
+      <div class="timeline-item">
+        <div class="year">1859 — Charles Darwin</div>
+        <p><em>On the Origin of Species</em> establishes the theory of natural selection: organisms with advantageous traits survive and reproduce more successfully, passing those traits to offspring. Over generations, populations adapt to their environments. Darwin provides the biological blueprint that GA would one day formalize.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1866 — Gregor Mendel</div>
+        <p>Mendel's pea plant experiments establish the laws of heredity — that traits are passed from parent to offspring in discrete, predictable units (later called genes). Mendel's work provides the genetic mechanism that Darwin's theory lacked. Together, Darwin and Mendel lay the complete conceptual foundation for GA.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1950 — Alan Turing</div>
+        <p>In "Computing Machinery and Intelligence," Turing asks: can machines think? He proposes the possibility of <em>learning machines</em> — computers that improve through experience. In a brief section, he speculates about "evolutionary search" as a possible path to machine intelligence: "Instead of trying to produce a programme to simulate the adult mind, why not rather try to produce one which simulates the child's?" This is perhaps the first published suggestion that evolution could be implemented computationally.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1957–1965 — Early Evolutionary Algorithms</div>
+        <p>Multiple researchers independently develop computational systems inspired by evolution:</p>
+        <ul>
+          <li><strong>Box (1957):</strong> "Evolutionary operation" — a statistical process optimization method that uses mutation-like perturbations.</li>
+          <li><strong>Friedberg (1958):</strong> Evolves computer programs using random mutation.</li>
+          <li><strong>Bremermann (1962):</strong> Applies evolution to mathematical optimization, coining "evolution strategy."</li>
+          <li><strong>Rechenberg &amp; Schwefel (1965):</strong> Develop Evolution Strategies (ES) at TU Berlin for optimizing fluid dynamics problems — a parallel development to GA that converges later.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1962–1975 — John Holland at Michigan</div>
+        <p>John Holland begins developing the theoretical framework that will become Genetic Algorithms. He is motivated by the question: how can systems adapt to their environments in the same general way that biological organisms do? Holland's insight is that the key mechanism is not just mutation (random search) but <em>crossover</em> — the systematic recombination of partial solutions.</p>
+        <p>In 1975, Holland publishes <em>Adaptation in Natural and Artificial Systems</em>, the foundational text of GA. He introduces the <strong>Schema Theorem</strong>, which provides a mathematical basis for why crossover works: short, low-order, high-fitness patterns (schemata) grow exponentially across generations, while simultaneously the algorithm explores exponentially many hyperplanes in parallel (the <em>implicit parallelism</em> principle).</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1975–1985 — GA Spreads</div>
+        <p>Holland's students — particularly Kenneth De Jong and David Goldberg — develop GA further. De Jong's 1975 thesis systematically evaluates GA on benchmark functions. Goldberg applies GA to gas pipeline control optimization, demonstrating real engineering utility. The field grows rapidly through the 1980s.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1989 — Goldberg's Textbook</div>
+        <p>David Goldberg's <em>Genetic Algorithms in Search, Optimization, and Machine Learning</em> becomes the standard textbook. Clear, accessible, and comprehensive, it introduces GA to a generation of researchers across disciplines and catalyzes explosive growth in applications.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1990s — GA Meets Art &amp; Creativity</div>
+        <p>Karl Sims demonstrates evolved virtual creatures (1992) and evolved images using CPPNs (1991). William Latham creates "FormSynth" — evolutionary sculpture. These demonstrations show that GA can explore aesthetic and creative spaces, not just engineering optimization landscapes.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">1994–2001 — Interactive Evolutionary Computation</div>
+        <p>Hiroaki Takagi formalizes the field of Interactive Evolutionary Computation (IEC) — GA systems where humans serve as fitness evaluators. His 2001 survey in the Proceedings of the IEEE establishes IEC as a recognized research area, citing applications from music and art generation to industrial product design.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2007–2011 — Picbreeder</div>
+        <p>Secretan et al. launch Picbreeder — a web platform where users collaboratively evolve CPPN-based images by selecting from candidate offspring. Users build on each other's evolutionary lineages, creating a shared creative ecosystem. Picbreeder demonstrates that IEC can produce complex, beautiful results through sustained collaborative evolution. gene46's Mosaic mode is directly inspired by Picbreeder's CPPN approach.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2006 — NASA's Evolved Antenna</div>
+        <p>GA designs an antenna for the ST5 spacecraft mission — a real engineering application deployed in space. The evolved antenna outperforms all human-designed alternatives. This becomes a landmark case study in GA's practical utility.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2010s–Present — GA + Deep Learning</div>
+        <p>Neuroevolution — evolving neural network architectures and weights — becomes a productive research direction. Systems like NEAT (NeuroEvolution of Augmenting Topologies, Stanley &amp; Miikkulainen 2002) and OpenAI's evolutionary strategy research show that GA and gradient-based learning are complementary. In 2022–2025, evolutionary methods are increasingly combined with diffusion models and large language models for creative applications.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="year">2026 — gene46</div>
+        <p>gene46 launches as an interactive evolutionary generative art system combining IEC principles with modern web technology. Users evolve Bézier-curve Line Art and CPPN-based Mosaic art through swipe-based selection on mobile devices — making evolutionary art accessible to anyone, anywhere.</p>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.015);border:1px solid rgba(168,85,247,0.15);">
+        <h3 style="margin-top:0;font-size:1.05rem;">📚 Key Historical References</h3>
+        <ul style="font-size:0.85rem;color:#94a3b8;margin-bottom:0;">
+          <li>Darwin, C. (1859), <em>On the Origin of Species</em></li>
+          <li>Turing, A. (1950), <em>Computing Machinery and Intelligence</em>, Mind 59(236)</li>
+          <li>Holland, J.H. (1975), <em>Adaptation in Natural and Artificial Systems</em>, University of Michigan Press</li>
+          <li>Goldberg, D.E. (1989), <em>Genetic Algorithms in Search, Optimization, and Machine Learning</em>, Addison-Wesley</li>
+          <li>Takagi, H. (2001), <em>Interactive Evolutionary Computation</em>, Proceedings of the IEEE 89(9)</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/gene46/blog/en/ga-basics.html">What is a Genetic Algorithm? Core Processes</a></li>
+          <li>👉 <a href="/gene46/blog/en/generative-art.html">Generative Art &amp; Biological Evolution: The Fusion</a></li>
+          <li>👉 <a href="/gene46/blog/en/real-world-ga.html">Real-World GA Applications</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p><a href="/gene46/">Back to App</a> | <a href="/gene46/terms.html">Terms</a> | <a href="/gene46/privacy.html">Privacy Policy</a> | <a href="/gene46/contact.html">Contact</a></p>
+    </footer>
+  </div>
+</body>
+</html>

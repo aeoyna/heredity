@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Log: Soul Shop, Stamina System, Bulk Swipe Sync | gene46 Blog</title>
+  <meta name="description" content="gene46 development log for July 23, 2026: Soul Shop implementation, stamina sync architecture, bulk swipe API, local storage persistence, and Cloudflare D1 database design decisions.">
+  <meta name="keywords" content="gene46 dev log, soul shop, stamina system, bulk swipe sync, Cloudflare D1, local storage, July 2026">
+  <link rel="canonical" href="https://gene46.net/gene46/blog/en/dev-log-20260723.html">
+  <link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/dev-log-20260723.html">
+  <link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/dev-log-20260723.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZJXJXER5N"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7ZJXJXER5N');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.8;margin:0;padding:0}
+    .container{max-width:750px;margin:0 auto;padding:40px 20px}
+    h1,h2,h3,h4{color:#f1f5f9;font-family:'Outfit',sans-serif;font-weight:800}
+    h1{border-bottom:2px solid rgba(168,85,247,0.3);padding-bottom:12px;font-size:2.2rem;margin-bottom:8px}
+    h2{margin-top:40px;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;font-size:1.5rem}
+    h3{font-size:1.2rem;margin-top:30px;color:#e2e8f0}
+    .meta{color:#64748b;font-size:0.85rem;margin-bottom:30px}
+    .card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin:20px 0}
+    a{color:#c084fc;text-decoration:none}a:hover{text-decoration:underline}
+    footer{margin-top:60px;border-top:1px solid #1e293b;padding-top:20px;text-align:center;color:#64748b;font-size:0.85rem}
+    .back-btn{display:inline-block;margin-bottom:20px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:8px 16px;border-radius:8px;color:#c084fc;font-size:0.9rem}
+    .lang-switch{float:right;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:5px 12px;border-radius:6px;color:#c084fc;font-size:0.85rem}
+    .breadcrumbs{font-size:0.8rem;color:#64748b;margin-bottom:20px}
+    .change-badge{display:inline-block;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#4ade80;padding:2px 8px;border-radius:4px;font-size:0.78rem;font-weight:600;margin-right:8px}
+    code{background:rgba(168,85,247,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.88em;color:#c084fc}
+    ul,ol{padding-left:22px}li{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/gene46/" style="color:#64748b;">Home</a> &gt;
+      <a href="/gene46/blog/index.html" style="color:#64748b;">Blog</a> &gt;
+      <span style="color:#cbd5e1;">Dev Log July 23, 2026</span>
+    </div>
+    <a href="/gene46/blog/index.html" class="back-btn">← Back to Blog</a>
+    <a href="/gene46/blog/dev-log-20260723.html" class="lang-switch">🇯🇵 日本語</a>
+
+    <h1>Dev Log: Soul Shop, Stamina System<br>&amp; Bulk Swipe Sync Architecture</h1>
+    <div class="meta">Published: July 23, 2026 | Category: Development Log</div>
+
+    <article>
+      <p>Today's update ships the Soul Shop — the core monetization and progression feature for gene46 — along with significant infrastructure work on the swipe synchronization architecture. This log explains the decisions behind each change.</p>
+
+      <h2>1. <span class="change-badge">NEW</span> Soul Shop</h2>
+      <p>Souls are the in-game currency earned by swiping. The Soul Shop provides a marketplace where players spend accumulated Souls on upgrades that enhance their gene46 experience:</p>
+      <ul>
+        <li><strong>Stamina capacity expansion:</strong> Increase the maximum Stamina limit, enabling longer uninterrupted play sessions.</li>
+        <li><strong>Stamina recovery items:</strong> Instantly restore Stamina without waiting for auto-recovery.</li>
+        <li><strong>Thread slots:</strong> Unlock additional evolution thread slots (parallel lineages).</li>
+      </ul>
+
+      <div class="card">
+        <h3>Design Philosophy: Earn, Don't Buy</h3>
+        <p>gene46's economy is designed so that Souls can only be earned through play — never purchased directly. This keeps the core experience fair and ensures that progression is always a reflection of engagement, not payment.</p>
+        <p>The Stamina system creates a natural play rhythm: intensive evolution sessions consume Stamina, which auto-recovers over time. This mirrors the "energy system" common in mobile games, but with a key difference: the cost is time, not money.</p>
+      </div>
+
+      <h2>2. <span class="change-badge">ARCHITECTURE</span> Bulk Swipe Sync</h2>
+      <p>One of gene46's core UX requirements is <strong>offline-first responsiveness</strong>: every swipe must feel instantaneous, even on poor mobile connections. This creates a tension with data consistency — if swipes are sent to the server one-by-one, connection latency makes the experience feel sluggish.</p>
+      <p>The solution is a <strong>bulk sync architecture</strong>:</p>
+      <ol>
+        <li>Every swipe is immediately saved to <strong>browser localStorage</strong> as a pending action.</li>
+        <li>The UI updates instantly (optimistic update).</li>
+        <li>A background sync process batches all pending swipes and sends them to the server in a single <code>POST /api/swipe/bulk</code> request.</li>
+        <li>On server acknowledgment, the pending actions are cleared from localStorage.</li>
+        <li>If the request fails, the pending actions remain in localStorage and retry on the next sync cycle.</li>
+      </ol>
+
+      <div class="card">
+        <h3>Why Cloudflare D1 for Persistence</h3>
+        <p>gene46's backend runs entirely on Cloudflare Workers, with <strong>Cloudflare D1</strong> (a serverless SQLite database) for persistence. D1 was chosen because:</p>
+        <ul>
+          <li>Zero cold-start latency from Workers (same runtime environment).</li>
+          <li>SQLite's ACID guarantees prevent partial swipe batch writes.</li>
+          <li>Global distribution via Cloudflare's edge network minimizes read latency for any geographic user base.</li>
+          <li>Cost-effective at scale — D1 pricing is consumption-based with a generous free tier.</li>
+        </ul>
+      </div>
+
+      <h2>3. <span class="change-badge">FIX</span> Local Storage Persistence on Reload</h2>
+      <p>A reported bug: players who reloaded mid-session occasionally lost their most recent swipe decisions. The root cause was a race condition: the reload triggered before the background sync completed, and localStorage wasn't written fast enough.</p>
+      <p>The fix: all swipe decisions are now written <em>synchronously to localStorage</em> before any async sync begins. This guarantees that a reload or connection loss never loses swipe history, as the pending sync queue is always persisted.</p>
+
+      <h2>4. Stamina System Architecture</h2>
+      <p>Stamina tracking has two sources of truth:</p>
+      <ul>
+        <li><strong>Client-side (localStorage):</strong> Stamina is deducted locally on each swipe for instant UI feedback.</li>
+        <li><strong>Server-side (D1):</strong> The authoritative Stamina value is maintained on the server, synced on session start and periodically during play.</li>
+      </ul>
+      <p>If there's a discrepancy between client and server Stamina values on sync, the server value takes precedence. This prevents Stamina manipulation by modifying localStorage values.</p>
+
+      <div class="card">
+        <h3>Auto-Recovery Calculation</h3>
+        <p>Stamina auto-recovers at a fixed rate per minute. The recovery is calculated server-side as:<br>
+        <code>recovery = min(maxStamina, lastStamina + floor((now - lastSyncTime) / recoveryInterval) * recoveryAmount)</code></p>
+        <p>This means recovery is always correctly calculated based on elapsed time — even if the user hasn't opened the app for hours.</p>
+      </div>
+
+      <h2>What's Next</h2>
+      <ul>
+        <li>Thread Fork UX refinement — clearer visual distinction between original and forked threads.</li>
+        <li>Generation history viewer — ability to browse and compare past generations.</li>
+        <li>PWA installation guide (shipped August 1 — see next dev log).</li>
+      </ul>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;border-bottom:1px solid rgba(168,85,247,0.1);padding-bottom:8px;">Related Articles</h3>
+        <ul style="list-style:none;padding-left:0;font-size:0.9rem;line-height:2.0;margin-top:15px;">
+          <li>👉 <a href="/gene46/blog/en/dev-log-20260801.html">Dev Log August 1: PWA Guide &amp; Swipe Localization</a></li>
+          <li>👉 <a href="/gene46/blog/en/how-to-play.html">How to Play gene46 — Complete Guide</a></li>
+          <li>👉 <a href="/gene46/blog/en/ga-basics.html">What is a Genetic Algorithm?</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 gene46 Project. All rights reserved.</p>
+      <p><a href="/gene46/">Back to App</a> | <a href="/gene46/terms.html">Terms</a> | <a href="/gene46/privacy.html">Privacy Policy</a> | <a href="/gene46/contact.html">Contact</a></p>
+    </footer>
+  </div>
+</body>
+</html>

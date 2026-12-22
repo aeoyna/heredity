@@ -3,37 +3,42 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gene46.net/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>  <url>
+    <loc>https://gene46.net/gene46/</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/"/>
   </url>
   <url>
-    <loc>https://gene46.net/about.html</loc>
+    <loc>https://gene46.net/gene46/about.html</loc>
     <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gene46.net/terms.html</loc>
+    <loc>https://gene46.net/gene46/terms.html</loc>
     <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://gene46.net/privacy.html</loc>
+    <loc>https://gene46.net/gene46/privacy.html</loc>
     <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://gene46.net/legal.html</loc>
+    <loc>https://gene46.net/gene46/legal.html</loc>
     <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://gene46.net/contact.html</loc>
+    <loc>https://gene46.net/gene46/contact.html</loc>
     <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -41,229 +46,229 @@
 
   <!-- Japanese Blog Articles -->
   <url>
-    <loc>https://gene46.net/blog/index.html</loc>
+    <loc>https://gene46.net/gene46/blog/index.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/index.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/how-to-play.html</loc>
+    <loc>https://gene46.net/gene46/blog/how-to-play.html</loc>
     <lastmod>2026-07-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/how-to-play.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/how-to-play.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/how-to-play.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/how-to-play.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/ga-basics.html</loc>
+    <loc>https://gene46.net/gene46/blog/ga-basics.html</loc>
     <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/ga-basics.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/ga-basics.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/ga-basics.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/ga-basics.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/crossover.html</loc>
+    <loc>https://gene46.net/gene46/blog/crossover.html</loc>
     <lastmod>2026-07-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/crossover.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/crossover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/crossover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/crossover.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/mutation.html</loc>
+    <loc>https://gene46.net/gene46/blog/mutation.html</loc>
     <lastmod>2026-07-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/mutation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/mutation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/mutation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/mutation.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/line-vs-mosaic.html</loc>
+    <loc>https://gene46.net/gene46/blog/line-vs-mosaic.html</loc>
     <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/line-vs-mosaic.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/line-vs-mosaic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/line-vs-mosaic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/line-vs-mosaic.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/local-optima.html</loc>
+    <loc>https://gene46.net/gene46/blog/local-optima.html</loc>
     <lastmod>2026-07-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/local-optima.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/local-optima.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/local-optima.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/local-optima.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/real-world-ga.html</loc>
+    <loc>https://gene46.net/gene46/blog/real-world-ga.html</loc>
     <lastmod>2026-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/real-world-ga.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/real-world-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/real-world-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/real-world-ga.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/generative-art.html</loc>
+    <loc>https://gene46.net/gene46/blog/generative-art.html</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/generative-art.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/generative-art.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/generative-art.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/generative-art.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/breeding-tips.html</loc>
+    <loc>https://gene46.net/gene46/blog/breeding-tips.html</loc>
     <lastmod>2026-07-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/breeding-tips.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/breeding-tips.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/breeding-tips.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/breeding-tips.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/human-ai-collaboration.html</loc>
+    <loc>https://gene46.net/gene46/blog/human-ai-collaboration.html</loc>
     <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/human-ai-collaboration.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/human-ai-collaboration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/human-ai-collaboration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/human-ai-collaboration.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/history-of-ga.html</loc>
+    <loc>https://gene46.net/gene46/blog/history-of-ga.html</loc>
     <lastmod>2026-07-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/history-of-ga.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/history-of-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/history-of-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/history-of-ga.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/dev-log-20260801.html</loc>
+    <loc>https://gene46.net/gene46/blog/dev-log-20260801.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/dev-log-20260801.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/dev-log-20260801.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/dev-log-20260801.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/dev-log-20260801.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/dev-log-20260723.html</loc>
+    <loc>https://gene46.net/gene46/blog/dev-log-20260723.html</loc>
     <lastmod>2026-07-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/dev-log-20260723.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/dev-log-20260723.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/dev-log-20260723.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/dev-log-20260723.html"/>
   </url>
 
   <!-- English Blog Articles -->
   <url>
-    <loc>https://gene46.net/blog/en/index.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/index.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/index.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/how-to-play.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/how-to-play.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/how-to-play.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/how-to-play.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/how-to-play.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/how-to-play.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/ga-basics.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/ga-basics.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/ga-basics.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/ga-basics.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/ga-basics.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/ga-basics.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/crossover.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/crossover.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/crossover.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/crossover.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/crossover.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/crossover.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/mutation.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/mutation.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/mutation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/mutation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/mutation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/mutation.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/line-vs-mosaic.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/line-vs-mosaic.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/line-vs-mosaic.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/line-vs-mosaic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/line-vs-mosaic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/line-vs-mosaic.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/local-optima.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/local-optima.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/local-optima.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/local-optima.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/local-optima.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/local-optima.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/real-world-ga.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/real-world-ga.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/real-world-ga.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/real-world-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/real-world-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/real-world-ga.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/generative-art.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/generative-art.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/generative-art.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/generative-art.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/generative-art.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/generative-art.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/breeding-tips.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/breeding-tips.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/breeding-tips.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/breeding-tips.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/breeding-tips.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/breeding-tips.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/human-ai-collaboration.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/human-ai-collaboration.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/human-ai-collaboration.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/human-ai-collaboration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/human-ai-collaboration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/human-ai-collaboration.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/history-of-ga.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/history-of-ga.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/history-of-ga.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/history-of-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/history-of-ga.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/history-of-ga.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/dev-log-20260801.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/dev-log-20260801.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/dev-log-20260801.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/dev-log-20260801.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/dev-log-20260801.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/dev-log-20260801.html"/>
   </url>
   <url>
-    <loc>https://gene46.net/blog/en/dev-log-20260723.html</loc>
+    <loc>https://gene46.net/gene46/blog/en/dev-log-20260723.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/blog/dev-log-20260723.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/blog/en/dev-log-20260723.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gene46.net/gene46/blog/dev-log-20260723.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gene46.net/gene46/blog/en/dev-log-20260723.html"/>
   </url>
 </urlset>

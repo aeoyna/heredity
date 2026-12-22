@@ -1383,7 +1383,7 @@ export default function App() {
 
   const triggerGoogleAuth = () => {
     // Redirect browser to the backend Google login endpoint
-    const redirectUrl = `${API_BASE}/api/auth/google/login?state=${sessionId}&redirect_back=${encodeURIComponent(window.location.origin)}`;
+    const redirectUrl = `${API_BASE}/api/auth/google/login?state=${sessionId}&redirect_back=${encodeURIComponent(`${window.location.origin}/gene46/`)}`;
     window.location.href = redirectUrl;
   };
 
@@ -1955,7 +1955,7 @@ export default function App() {
       ? `研究員が助けを求めています。協力して魅惑の画像を完成させよう！\n#gene46`
       : `A genetic designer is asking for help. Let's collaborate to complete the mesmerizing image!\n#gene46`;
 
-    const shareUrl = 'https://gene46.net/';
+    const shareUrl = 'https://gene46.net/gene46/';
     const xUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
 
     try {
@@ -2011,8 +2011,8 @@ export default function App() {
             : "Link URL copied! Please open a standard browser like Safari or Chrome, and paste it into the address bar to continue.");
         }).catch(() => {
           alert(lang === 'ja'
-            ? "Safariなどの標準ブラウザで https://gene46.net/ に直接アクセスしてください。"
-            : "Please open Safari and navigate to https://gene46.net/ directly.");
+            ? "Safariなどの標準ブラウザで https://gene46.net/gene46/ に直接アクセスしてください。"
+            : "Please open Safari and navigate to https://gene46.net/gene46/ directly.");
         });
       }
     } else {
@@ -2263,7 +2263,7 @@ export default function App() {
             {/* Document Links Section */}
             <div className="bg-gray-950/40 border border-gray-900 rounded-xl overflow-hidden divide-y divide-gray-900/60">
               <a
-                href="/about.html"
+                href="/gene46/about.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playClick()}
@@ -2274,7 +2274,7 @@ export default function App() {
               </a>
 
               <a
-                href="/blog/index.html"
+                href="/gene46/blog/index.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playClick()}
@@ -2285,7 +2285,7 @@ export default function App() {
               </a>
 
               <a
-                href="/terms.html"
+                href="/gene46/terms.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playClick()}
@@ -2296,7 +2296,7 @@ export default function App() {
               </a>
 
               <a
-                href="/privacy.html"
+                href="/gene46/privacy.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playClick()}
@@ -2307,7 +2307,7 @@ export default function App() {
               </a>
 
               <a
-                href="/legal.html"
+                href="/gene46/legal.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playClick()}
@@ -3791,7 +3791,7 @@ export default function App() {
                   <>
                     <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black/60 border border-gray-900 relative flex items-center justify-center shadow-lg">
                       <img 
-                        src={`/ios_step${pwaGuideStep + 1}.jpg`} 
+                        src={`/gene46/ios_step${pwaGuideStep + 1}.jpg`} 
                         alt={`iOS Step ${pwaGuideStep + 1}`}
                         className="h-full w-auto object-contain"
                       />
@@ -3863,7 +3863,7 @@ export default function App() {
                   <>
                     <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black/60 border border-gray-900 relative flex items-center justify-center shadow-lg">
                       <img 
-                        src={`/pwa_step${pwaGuideStep + 1}.${pwaGuideStep === 0 ? 'png' : 'jpg'}`} 
+                        src={`/gene46/pwa_step${pwaGuideStep + 1}.${pwaGuideStep === 0 ? 'png' : 'jpg'}`} 
                         alt={`Android Step ${pwaGuideStep + 1}`}
                         className="h-full w-auto object-contain"
                       />
@@ -4378,14 +4378,14 @@ export default function App() {
                   {lang === 'ja' ? (
                     <>
                       ログインすることで、当サービスの
-                      <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 mx-1">利用規約</a>及び
-                      <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 ml-1">プライバシーポリシー</a>に同意したものとみなされます。
+                      <a href="/gene46/terms.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 mx-1">利用規約</a>及び
+                      <a href="/gene46/privacy.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 ml-1">プライバシーポリシー</a>に同意したものとみなされます。
                     </>
                   ) : (
                     <>
                       By logging in, you agree to our
-                      <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 mx-1">Terms of Service</a> and
-                      <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 ml-1">Privacy Policy</a>.
+                      <a href="/gene46/terms.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 mx-1">Terms of Service</a> and
+                      <a href="/gene46/privacy.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-400 ml-1">Privacy Policy</a>.
                     </>
                   )}
                 </p>
@@ -5093,8 +5093,8 @@ export default function App() {
             
             <div className="relative group p-2.5 bg-black border border-gray-800 rounded-2xl shadow-2xl transition-all duration-300 hover:border-purple-500/40">
               <img
-                src="/qr-code.png"
-                alt="QR Code to gene46.net"
+                src="/gene46/qr-code.png"
+                alt="QR Code to gene46.net/gene46"
                 className="w-28 h-28 rounded-xl"
               />
               <div className="absolute inset-0 border border-purple-500/10 rounded-2xl pointer-events-none group-hover:border-purple-500/30 transition-colors" />
@@ -5106,8 +5106,8 @@ export default function App() {
                   ? 'This app is designed and optimized for mobile devices. Try playing on your phone!'
                   : 'このアプリはスマホで使うことを想定して作成しました。スマホでプレイしてみてね。'}
               </p>
-              <a href="https://gene46.net" target="_blank" rel="noreferrer" className="text-[10px] text-purple-400 hover:underline font-mono inline-block mt-0.5">
-                https://gene46.net
+              <a href="https://gene46.net/gene46/" target="_blank" rel="noreferrer" className="text-[10px] text-purple-400 hover:underline font-mono inline-block mt-0.5">
+                https://gene46.net/gene46/
               </a>
             </div>
           </div>
@@ -5130,7 +5130,7 @@ export default function App() {
 
             {[
               {
-                href: '/blog/ga-basics.html',
+                href: '/gene46/blog/ga-basics.html',
                 titleJa: '遺伝的アルゴリズムの仕組み',
                 titleEn: 'What is a Genetic Algorithm?',
                 descJa: '選択淘汰・交叉・突然変異の仕組みをわかりやすく解説。',
@@ -5138,7 +5138,7 @@ export default function App() {
                 tag: '基礎',
               },
               {
-                href: '/blog/breeding-tips.html',
+                href: '/gene46/blog/breeding-tips.html',
                 titleJa: '魅惑の個体を育てるコツ',
                 titleEn: 'Tips for Breeding the Perfect Genome',
                 descJa: 'スワイプの選び方で進化の速度と方向が大きく変わる。',
@@ -5146,7 +5146,7 @@ export default function App() {
                 tag: '攻略',
               },
               {
-                href: '/blog/mutation.html',
+                href: '/gene46/blog/mutation.html',
                 titleJa: '突然変異と多様性のバランス',
                 titleEn: 'Mutation & Creative Chaos',
                 descJa: '突然変異率が高いほど多様性は増すが収束が遅くなる。',
@@ -5154,7 +5154,7 @@ export default function App() {
                 tag: '応用',
               },
               {
-                href: '/blog/local-optima.html',
+                href: '/gene46/blog/local-optima.html',
                 titleJa: '局所最適解の罠と脱出法',
                 titleEn: 'Escaping Local Optima',
                 descJa: '進化が停滞したらフォーク機能で多様性を回復しよう。',
@@ -5452,25 +5452,25 @@ export default function App() {
               <h3 className="text-sm sm:text-base font-bold text-gray-100 border-l-4 border-purple-500 pl-3">
                 📚 公式解説ブログ &amp; 攻略ガイド全12記事
               </h3>
-              <a href="/blog/index.html" target="_blank" rel="noreferrer" className="text-xs text-purple-400 hover:text-purple-300 font-medium">
+              <a href="/gene46/blog/index.html" target="_blank" rel="noreferrer" className="text-xs text-purple-400 hover:text-purple-300 font-medium">
                 ブログ一覧を見る →
               </a>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
               {[
-                { href: '/blog/dev-log-20260801.html', title: '📢 PWA導入＆スワイプ日本語化', desc: '画像付きPWA追加ガイドの実装、スワイプ判定の日本語化（っぽい/ぽくない）、ads.txtの最適化。' },
-                { href: '/blog/how-to-play.html', title: '🎮 遊び方ガイド（完全版）', desc: 'スワイプ操作、世代交代、ソウル・スタミナ、フォーク機能を解説。' },
-                { href: '/blog/ga-basics.html', title: '🧬 GAの仕組みと基本プロセス', desc: '選択淘汰・交叉・突然変異のメカニズムを学術的に説明。' },
-                { href: '/blog/breeding-tips.html', title: '🌸 魅惑の個体を育てるコツ', desc: '適応度の一貫性を保ち、洗練された模様を育てる攻略手法。' },
-                { href: '/blog/crossover.html', title: '⚡ 交叉の数理モデル', desc: '一点交叉・一様交叉・BLX-α実数交叉とDNAブレンド。' },
-                { href: '/blog/mutation.html', title: '🔥 突然変異と多様性', desc: '突然変異率のバランスと早期収束（膠着）の回避策。' },
-                { href: '/blog/line-vs-mosaic.html', title: '📐 線画とモザイクのDNA比較', desc: 'ベジェ曲線制御点とCPPNニューラル構造のコード比較。' },
-                { href: '/blog/local-optima.html', title: '🌀 局所最適解の罠と脱出法', desc: '進化の停滞期をスレッドフォーク（分岐）で突破する理論。' },
-                { href: '/blog/real-world-ga.html', title: '🚀 NASA・新幹線のGA事例', desc: '宇宙アンテナや新幹線空力設計、金融ポートフォリオ応用。' },
-                { href: '/blog/generative-art.html', title: '🎨 AIアートと生物進化の融合', desc: 'プロンプト型AIと選択淘汰型インタラクティブ進化計算。' },
-                { href: '/blog/human-ai-collaboration.html', title: '🤝 人間とAIの協調デザイン', desc: '人間が自然環境（淘汰圧）となってAIを育てる未来。' },
-                { href: '/blog/history-of-ga.html', title: '📜 遺伝的アルゴリズムの歴史', desc: 'ダーウィンの進化論からチューリング、ホランドの定式化。' },
+                { href: '/gene46/blog/dev-log-20260801.html', title: '📢 PWA導入＆スワイプ日本語化', desc: '画像付きPWA追加ガイドの実装、スワイプ判定の日本語化（っぽい/ぽくない）、ads.txtの最適化。' },
+                { href: '/gene46/blog/how-to-play.html', title: '🎮 遊び方ガイド（完全版）', desc: 'スワイプ操作、世代交代、ソウル・スタミナ、フォーク機能を解説。' },
+                { href: '/gene46/blog/ga-basics.html', title: '🧬 GAの仕組みと基本プロセス', desc: '選択淘汰・交叉・突然変異のメカニズムを学術的に説明。' },
+                { href: '/gene46/blog/breeding-tips.html', title: '🌸 魅惑の個体を育てるコツ', desc: '適応度の一貫性を保ち、洗練された模様を育てる攻略手法。' },
+                { href: '/gene46/blog/crossover.html', title: '⚡ 交叉の数理モデル', desc: '一点交叉・一様交叉・BLX-α実数交叉とDNAブレンド。' },
+                { href: '/gene46/blog/mutation.html', title: '🔥 突然変異と多様性', desc: '突然変異率のバランスと早期収束（膠着）の回避策。' },
+                { href: '/gene46/blog/line-vs-mosaic.html', title: '📐 線画とモザイクのDNA比較', desc: 'ベジェ曲線制御点とCPPNニューラル構造のコード比較。' },
+                { href: '/gene46/blog/local-optima.html', title: '🌀 局所最適解の罠と脱出法', desc: '進化の停滞期をスレッドフォーク（分岐）で突破する理論。' },
+                { href: '/gene46/blog/real-world-ga.html', title: '🚀 NASA・新幹線のGA事例', desc: '宇宙アンテナや新幹線空力設計、金融ポートフォリオ応用。' },
+                { href: '/gene46/blog/generative-art.html', title: '🎨 AIアートと生物進化の融合', desc: 'プロンプト型AIと選択淘汰型インタラクティブ進化計算。' },
+                { href: '/gene46/blog/human-ai-collaboration.html', title: '🤝 人間とAIの協調デザイン', desc: '人間が自然環境（淘汰圧）となってAIを育てる未来。' },
+                { href: '/gene46/blog/history-of-ga.html', title: '📜 遺伝的アルゴリズムの歴史', desc: 'ダーウィンの進化論からチューリング、ホランドの定式化。' },
               ].map(({ href, title, desc }) => (
                 <a
                   key={href}
@@ -5507,17 +5507,17 @@ export default function App() {
           <div className="pt-6 border-t border-gray-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
             <p>&copy; 2026 gene46 Project. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4 text-gray-400">
-              <a href="/about.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">プロジェクト概要</a>
+              <a href="/gene46/about.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">プロジェクト概要</a>
               <span>•</span>
-              <a href="/blog/index.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">公式ブログ</a>
+              <a href="/gene46/blog/index.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">公式ブログ</a>
               <span>•</span>
-              <a href="/terms.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">利用規約</a>
+              <a href="/gene46/terms.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">利用規約</a>
               <span>•</span>
-              <a href="/privacy.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">プライバシーポリシー</a>
+              <a href="/gene46/privacy.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">プライバシーポリシー</a>
               <span>•</span>
-              <a href="/legal.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">特定商取引法表記</a>
+              <a href="/gene46/legal.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">特定商取引法表記</a>
               <span>•</span>
-              <a href="/contact.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">お問い合わせ</a>
+              <a href="/gene46/contact.html" target="_blank" rel="noreferrer" className="hover:text-purple-400 transition-colors">お問い合わせ</a>
             </div>
           </div>
 

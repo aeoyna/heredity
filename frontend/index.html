@@ -3,191 +3,418 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
     <!-- Primary Meta Tags -->
-    <title>gene46 (ジーン46) | スワイプ遺伝的アルゴリズム進化システム</title>
-    <meta name="title" content="gene46 (ジーン46) | スワイプ遺伝的アルゴリズム進化システム" />
-    <meta name="description" content="スワイプでAIカードを選択淘汰し、世代を重ねて進化させる遺伝的アルゴリズムシミュレーションゲーム「gene46（ジーン46）」。自分だけの進化系統樹を作り出そう。" />
-    <meta name="keywords" content="遺伝的アルゴリズム, AI進化, スワイプゲーム, シミュレーション, 選択淘汰, gene46, ジーン46, ジーン 46, ジーン４６" />
+    <title>gene46.net | インタラクティブ Web ゲームポータル</title>
+    <meta name="title" content="gene46.net | インタラクティブ Web ゲームポータル" />
+    <meta name="description" content="gene46.net のオリジナルブラウザゲーム一覧。スワイプで進化する遺伝的アルゴリズムアートゲーム「gene46（ジーン46）」などを無料でプレイできます。" />
     <meta name="author" content="gene46 Project" />
     <link rel="canonical" href="https://gene46.net/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gene46.net/" />
-    <meta property="og:title" content="gene46 (ジーン46) | スワイプ遺伝的アルゴリズム進化システム" />
-    <meta property="og:description" content="スワイプでAIカードを選択淘汰し、世代を重ねて進化させる遺伝的アルゴリズムシミュレーションゲーム「gene46（ジーン46）」。自分だけの進化系統樹を作り出そう。" />
+    <meta property="og:title" content="gene46.net | インタラクティブ Web ゲームポータル" />
+    <meta property="og:description" content="gene46.net のオリジナルブラウザゲーム一覧。スワイプで進化する遺伝的アルゴリズムアートゲーム「gene46（ジーン46）」などを無料でプレイできます。" />
     <meta property="og:image" content="https://gene46.net/icon.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://gene46.net/" />
-    <meta property="twitter:title" content="gene46 (ジーン46) | スワイプ遺伝的アルゴリズム進化システム" />
-    <meta property="twitter:description" content="スワイプでAIカードを選択淘汰し、世代を重ねて進化させる遺伝的アルゴリズムシミュレーションゲーム「gene46（ジーン46）」。自分だけの進化系統樹を作り出そう。" />
+    <meta property="twitter:title" content="gene46.net | インタラクティブ Web ゲームポータル" />
+    <meta property="twitter:description" content="gene46.net のオリジナルブラウザゲーム一覧。スワイプで進化する遺伝的アルゴリズムアートゲーム「gene46（ジーン46）」などを無料でプレイできます。" />
     <meta property="twitter:image" content="https://gene46.net/icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
     <!-- Google AdSense Auto Ads -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3834095799856701" crossorigin="anonymous"></script>
 
-    <!-- Structured Data: WebApplication -->
+    <!-- Structured Data: CollectionPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "gene46 (ジーン46)",
+      "@type": "CollectionPage",
+      "name": "gene46.net Game Portal",
       "url": "https://gene46.net/",
-      "description": "スワイプで遺伝的アルゴリズムを体験するインタラクティブ進化型ジェネレーティブアート・シミュレーションゲーム。親のDNAを交叉・突然変異させて世代を重ね、美しい幾何学模様を進化させます。",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "JPY"
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "gene46 Project",
-        "url": "https://gene46.net/about.html"
-      },
-      "datePublished": "2026-06-22",
-      "inLanguage": "ja"
+      "description": "gene46.net のオリジナルブラウザゲーム一覧ページ。",
+      "inLanguage": "ja",
+      "hasPart": [
+        {
+          "@type": "WebApplication",
+          "name": "gene46 (ジーン46)",
+          "url": "https://gene46.net/gene46/",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Web Browser"
+        }
+      ]
     }
     </script>
+
+    <style>
+      :root {
+        --bg: #07080d;
+        --surface: rgba(255, 255, 255, 0.03);
+        --surface-hover: rgba(168, 85, 247, 0.08);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-accent: rgba(168, 85, 247, 0.45);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --subtle: #64748b;
+        --accent: #a855f7;
+        --accent-light: #c084fc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+      .glow-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.14), transparent 45%),
+          radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.09), transparent 45%);
+        z-index: 0;
+      }
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .brand-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .lang-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .lang-btn:hover {
+        border-color: var(--border-accent);
+        color: var(--text);
+      }
+      .hero {
+        margin-bottom: 40px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-light);
+        background: rgba(168, 85, 247, 0.12);
+        border: 1px solid rgba(168, 85, 247, 0.25);
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 900;
+        line-height: 1.15;
+        margin: 0 0 12px;
+        background: linear-gradient(135deg, #ffffff 0%, #d8b4fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 620px;
+      }
+      .section-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--subtle);
+        margin: 0 0 18px;
+      }
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        flex: 1;
+      }
+      .game-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        backdrop-filter: blur(12px);
+      }
+      .game-card.playable:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-accent);
+        background: var(--surface-hover);
+        box-shadow: 0 18px 40px -18px rgba(168, 85, 247, 0.45);
+      }
+      .game-card.coming-soon {
+        opacity: 0.6;
+        border-style: dashed;
+        cursor: default;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .card-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(168, 85, 247, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+      .card-title-wrap h2 {
+        margin: 0 0 4px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .card-status {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .status-live {
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.3);
+      }
+      .status-soon {
+        background: rgba(148, 163, 184, 0.12);
+        color: var(--muted);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+      }
+      .card-desc {
+        margin: 0 0 18px;
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      .tag {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #cbd5e1;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 3px 9px;
+        border-radius: 8px;
+      }
+      .play-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #9333ea, #7e22ce);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.92rem;
+        transition: opacity 0.2s ease;
+      }
+      .game-card.playable:hover .play-cta {
+        opacity: 0.92;
+      }
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.82rem;
+        color: var(--subtle);
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: var(--accent-light);
+      }
+    </style>
   </head>
   <body>
-    <!-- React App Mount Point -->
-    <div id="root"></div>
+    <div class="glow-bg"></div>
+    <div class="container">
+      <header>
+        <a href="/" class="brand">
+          <img src="/icon.png" alt="gene46.net" />
+          <span class="brand-title">gene46.net</span>
+        </a>
+        <button id="lang-toggle" class="lang-btn" type="button">EN / 日本語</button>
+      </header>
 
-    <!-- =====================================================================
-         STATIC SEO CONTENT FOR CRAWLERS (Google AdSense / Googlebot)
-         - This section lives OUTSIDE #root so React NEVER overwrites it.
-         - Shown as a loading/landing page before React mounts.
-         - Hidden automatically via MutationObserver once React is ready.
-         ===================================================================== -->
-    <div id="seo-static-content" style="background-color:#07080d;color:#cbd5e1;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;padding:40px 20px;min-height:100vh;box-sizing:border-box;">
-      <div style="max-width:700px;margin:0 auto;">
+      <section class="hero">
+        <span class="hero-badge" data-ja="WEB GAME PORTAL" data-en="WEB GAME PORTAL">WEB GAME PORTAL</span>
+        <h1 data-ja="ブラウザで遊べる、実験的ゲーム集" data-en="Experimental Web Games">ブラウザで遊べる、実験的ゲーム集</h1>
+        <p data-ja="インストール不要。スマートフォンやPCのブラウザから今すぐプレイできる、オリジナルWebゲームを公開しています。"
+           data-en="Original interactive browser games playable instantly on mobile and desktop — no installation required.">
+          インストール不要。スマートフォンやPCのブラウザから今すぐプレイできる、オリジナルWebゲームを公開しています。
+        </p>
+      </section>
 
-        <div style="text-align:center;margin-bottom:40px;">
-          <h1 style="color:#f1f5f9;font-size:2.2rem;font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,#f1f5f9,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">gene46 (ジーン46)</h1>
-          <p style="color:#94a3b8;font-size:1.1rem;margin:0;">スワイプ遺伝的アルゴリズム進化システム</p>
-        </div>
+      <main>
+        <p class="section-title" data-ja="公開中のタイトル" data-en="Available Games">公開中のタイトル</p>
+        <div class="games-grid">
+          <a href="/gene46/" class="game-card playable">
+            <div>
+              <div class="card-top">
+                <img class="card-icon" src="/gene46/icon.png" alt="gene46" />
+                <div class="card-title-wrap">
+                  <h2>gene46 (ジーン46)</h2>
+                  <span class="card-status status-live" data-ja="● 公開中" data-en="● PLAYABLE">● 公開中</span>
+                </div>
+              </div>
+              <p class="card-desc"
+                 data-ja="スワイプ操作でAI生成アートを選択淘汰し、DNAの交叉・突然変異によって世代を重ねて進化させる遺伝的アルゴリズム・シミュレーションゲーム。"
+                 data-en="Swipe to select and evolve AI-generated geometric art across generations using genetic algorithms (crossover &amp; mutation).">
+                スワイプ操作でAI生成アートを選択淘汰し、DNAの交叉・突然変異によって世代を重ねて進化させる遺伝的アルゴリズム・シミュレーションゲーム。
+              </p>
+              <div class="tags">
+                <span class="tag" data-ja="遺伝的アルゴリズム" data-en="Genetic Algorithm">遺伝的アルゴリズム</span>
+                <span class="tag" data-ja="ジェネレーティブアート" data-en="Generative Art">ジェネレーティブアート</span>
+                <span class="tag" data-ja="無料プレイ" data-en="Free to Play">無料プレイ</span>
+              </div>
+            </div>
+            <div class="play-cta" data-ja="gene46 をプレイする →" data-en="Play gene46 →">gene46 をプレイする →</div>
+          </a>
 
-        <hr style="border:0;border-top:1px solid rgba(168,85,247,0.15);margin:30px 0;">
-
-        <article style="line-height:1.85;font-size:0.97rem;">
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">gene46（ジーン46）とは</h2>
-          <p style="margin-bottom:18px;">
-            <strong>gene46（ジーン46）</strong>は、チャールズ・ダーウィンの進化論（自然淘汰説）を計算機上でシミュレートする「遺伝的アルゴリズム（Genetic Algorithm: GA）」を、スワイプ操作だけでインタラクティブに体験できるジェネレーティブアート生成システム兼シミュレーションゲームです。プログラミングの知識は一切不要で、スマートフォンから直感的に遊べます。
-          </p>
-          <p style="margin-bottom:18px;">
-            画面上に次々と現れるAI生成アート個体を、左右への「スワイプ」で選択淘汰します（右スワイプで保存・生存、左スワイプで淘汰・排除）。選ばれた個体が親となり、次世代へとDNA情報を引き継ぎます。世代を重ねるごとに交叉と突然変異が発生し、人知を超えた驚異の幾何学・モザイク模様へと自己進化を遂げていきます。
-          </p>
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">遺伝的アルゴリズム（GA）の3つの基本サイクル</h2>
-          <p style="margin-bottom:14px;">本アプリは人工知能・最適化分野で使われる「進化計算」の概念をベースに構築されています。以下のサイクルを繰り返すことでアートが自己進化します。</p>
-          <ul style="padding-left:22px;margin-bottom:20px;">
-            <li style="margin-bottom:12px;"><strong>① 選択淘汰（Selection）：</strong>ユーザー自身が自然環境（淘汰圧）となり、表示されるカードをスワイプ選別します。右スワイプした個体は「適応度が高い」と判定され、親となって次世代を形成します。</li>
-            <li style="margin-bottom:12px;"><strong>② 交叉（Crossover）：</strong>選ばれた2つの親個体のDNAパラメータを混ぜ合わせ、双方の特徴を受け継いだ新しい子孫を100個体生成します。一様交叉方式により、各パラメータ位置ごとに親AまたはBの値がランダムに選ばれます。</li>
-            <li style="margin-bottom:12px;"><strong>③ 突然変異（Mutation）：</strong>進化が単一パターンに固定化（局所最適解への収束）するのを防ぐため、一定の確率でDNAにランダムな微小変化（ガウスノイズ）を加えます。これにより予測不可能な新しい形状や色彩が生まれます。</li>
-          </ul>
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">2種類のアート生成モデル</h2>
-          <ul style="padding-left:22px;margin-bottom:20px;">
-            <li style="margin-bottom:12px;"><strong>線描画モデル（Line Art）：</strong>ベジェ曲線（Bézier Curve）の制御点座標、線の太さ、RGBAグラデーション情報などをDNAパラメータとして定義。世代を重ねるごとに滑らかで有機的な幾何学線画へと洗練されます。</li>
-            <li style="margin-bottom:12px;"><strong>モザイク描画モデル（Mosaic Art）：</strong>ピクセル座標を入力とし、RGBA値を出力する数理関数ネットワーク（CPPN）を採用。sin/cos/tanhなどの非線形関数の重みを進化させることで、フラクタル的かつ精緻な抽象モザイク画を自動生成します。</li>
-          </ul>
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">遊び方ガイド（4ステップ）</h2>
-          <ol style="padding-left:22px;margin-bottom:20px;line-height:1.9;">
-            <li style="margin-bottom:10px;"><strong>スレッドを選ぶ：</strong>画面左上のメニュー（☰）から育てたいスレッド（系統樹）を選択するか、新規スレッドを作成します。線描画モードとモザイクモードの2種類から選べます。</li>
-            <li style="margin-bottom:10px;"><strong>カードをスワイプ：</strong>「いいな」と思ったら右へ、「イマイチ」なら左へスワイプします。スマートフォンに最適化されており、PCでもマウスドラッグで操作できます。</li>
-            <li style="margin-bottom:10px;"><strong>25回スワイプで進化：</strong>25回選ぶと、選択したDNAを交叉・突然変異させた次世代の100個体が自動生成されます。世代数（Gen）が上がるほど複雑で美しいパターンへと進化します。</li>
-            <li style="margin-bottom:10px;"><strong>フォークして分岐保存：</strong>「この世代が一番キレイ！」という進化段階でフォーク機能を使い、スレッドを分岐させることで複数の系統樹を並行育成できます。</li>
-          </ol>
-          <p style="margin-bottom:20px;">詳しい攻略情報は <a href="/blog/how-to-play.html" style="color:#c084fc;text-decoration:underline;">遊び方完全ガイド記事</a> をご覧ください。</p>
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">ソウルとスタミナのシステム</h2>
-          <p style="margin-bottom:14px;">gene46には、プレイを継続するための2種類のリソースシステムがあります。</p>
-          <ul style="padding-left:22px;margin-bottom:20px;">
-            <li style="margin-bottom:10px;"><strong>ソウル（Soul）：</strong>スワイプをするたびに1ずつ獲得できるポイント。ショップでスタミナ上限アップ・購入アイテムとの交換などに使用します。</li>
-            <li style="margin-bottom:10px;"><strong>スタミナ（Stamina）：</strong>スワイプするたびに1消費されるリソース。時間の経過（自動回復）またはショップでのアイテム使用によって回復します。スタミナの上限値はソウルを使って拡張可能です。</li>
-          </ul>
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">よくあるご質問（FAQ）</h2>
-          <div style="margin-bottom:10px;">
-            <p style="color:#f1f5f9;font-weight:700;margin-bottom:4px;">Q1. リロードしたらデータは消えますか？</p>
-            <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">A. いいえ、消えません。ブラウザのローカルストレージに未送信スワイプ履歴が自動保存されるため、リロード・通信切断があってもデータは保持されます。</p>
-
-            <p style="color:#f1f5f9;font-weight:700;margin-bottom:4px;">Q2. スマートフォンとPCどちらで遊べますか？</p>
-            <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">A. 両方で遊べます。スマートフォン（iOS・Android）はタッチスワイプ、PCはマウスドラッグで同様の操作が可能です。スマートフォンへのPWA（アプリ）インストールにも対応しています。</p>
-
-            <p style="color:#f1f5f9;font-weight:700;margin-bottom:4px;">Q3. 課金は必要ですか？</p>
-            <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">A. 基本プレイは完全無料です。ソウルはプレイするだけで獲得でき、課金要素はあくまでスタミナ上限の拡張等のオプションです。</p>
-
-            <p style="color:#f1f5f9;font-weight:700;margin-bottom:4px;">Q4. 進化の終着点はありますか？</p>
-            <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">A. 理論上、終わりはありません。何百世代と繰り返すことで、パターンはどこまでも複雑かつ美しくなり続けます。過去に第200世代以上を育てたプレイヤーも記録されています。</p>
+          <div class="game-card coming-soon" aria-disabled="true">
+            <div>
+              <div class="card-top">
+                <div class="card-icon">🧪</div>
+                <div class="card-title-wrap">
+                  <h2 data-ja="Next Project" data-en="Next Project">Next Project</h2>
+                  <span class="card-status status-soon" data-ja="開発中" data-en="COMING SOON">開発中</span>
+                </div>
+              </div>
+              <p class="card-desc"
+                 data-ja="新しい実験的ブラウザゲームを準備中です。続報をお待ちください。"
+                 data-en="A new experimental browser game is currently in development. Stay tuned!">
+                新しい実験的ブラウザゲームを準備中です。続報をお待ちください。
+              </p>
+            </div>
           </div>
+        </div>
+      </main>
 
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">公式解説ブログ＆攻略ガイド（全12記事）</h2>
-          <p style="margin-bottom:14px;">遺伝的アルゴリズムの詳しい仕組みや、美しい個体を育てるための解説記事を公式ブログで公開しています。</p>
-          <ul style="list-style:none;padding-left:0;margin-bottom:28px;line-height:2.1;">
-            <li style="margin-bottom:8px;">🎮 <a href="/blog/how-to-play.html" style="color:#c084fc;font-weight:600;">遊び方ガイド — はじめてのスワイプ進化体験</a><br><span style="color:#64748b;font-size:0.85rem;">初心者向けに基本操作からスタミナ・フォーク機能の使い方を丁寧に解説。</span></li>
-            <li style="margin-bottom:8px;">🧬 <a href="/blog/ga-basics.html" style="color:#c084fc;font-weight:600;">遺伝的アルゴリズム（GA）とは？仕組みと基本プロセスを徹底解説</a><br><span style="color:#64748b;font-size:0.85rem;">生物進化のメカニズムをコンピュータに応用したGAアルゴリズムの基礎。</span></li>
-            <li style="margin-bottom:8px;">🌸 <a href="/blog/breeding-tips.html" style="color:#c084fc;font-weight:600;">美しいアート個体を効率よく育てるコツ</a><br><span style="color:#64748b;font-size:0.85rem;">テーマ設定や適応度の一貫性を保ち、洗練された模様を育てる攻略手法。</span></li>
-            <li style="margin-bottom:8px;">⚡ <a href="/blog/crossover.html" style="color:#c084fc;font-weight:600;">進化の核となる「交叉（Crossover）」の仕組みと数理モデル</a><br><span style="color:#64748b;font-size:0.85rem;">一点交叉・一様交叉・BLX-α実数交叉とDNAブレンドの仕組み。</span></li>
-            <li style="margin-bottom:8px;">🔥 <a href="/blog/mutation.html" style="color:#c084fc;font-weight:600;">なぜ突然変異（Mutation）が必要なのか？進化の多様性と設計論</a><br><span style="color:#64748b;font-size:0.85rem;">突然変異率のバランスと早期収束（局所最適解への膠着）の回避策。</span></li>
-            <li style="margin-bottom:8px;">📐 <a href="/blog/line-vs-mosaic.html" style="color:#c084fc;font-weight:600;">線画とモザイクのDNAパラメータ構造の違い</a><br><span style="color:#64748b;font-size:0.85rem;">ベジェ曲線制御点とCPPNニューラルネットワーク構造のコード比較。</span></li>
-            <li style="margin-bottom:8px;">🌀 <a href="/blog/local-optima.html" style="color:#c084fc;font-weight:600;">進化の落とし穴「局所最適解（Local Optima）」とその脱出方法</a><br><span style="color:#64748b;font-size:0.85rem;">進化の停滞期をスレッドフォーク（分岐）で突破する理論的解説。</span></li>
-            <li style="margin-bottom:8px;">🚀 <a href="/blog/real-world-ga.html" style="color:#c084fc;font-weight:600;">現実世界のエンジニアリングで活躍するGAの事例（NASA・新幹線・金融）</a><br><span style="color:#64748b;font-size:0.85rem;">宇宙アンテナ設計や新幹線の空力最適化、金融ポートフォリオへの応用事例。</span></li>
-            <li style="margin-bottom:8px;">🎨 <a href="/blog/generative-art.html" style="color:#c084fc;font-weight:600;">AIアートと生物進化論の融合 — ジェネレーティブアートの世界</a><br><span style="color:#64748b;font-size:0.85rem;">プロンプト型AIと選択淘汰型インタラクティブ進化計算の違いと融合。</span></li>
-            <li style="margin-bottom:8px;">🤝 <a href="/blog/human-ai-collaboration.html" style="color:#c084fc;font-weight:600;">人間とAIの協調デザイン — インタラクティブ進化計算の未来</a><br><span style="color:#64748b;font-size:0.85rem;">人間が自然環境（淘汰圧）となってAIを育てる協調型創造の未来論。</span></li>
-            <li style="margin-bottom:8px;">📜 <a href="/blog/history-of-ga.html" style="color:#c084fc;font-weight:600;">遺伝的アルゴリズムの歴史 — ダーウィンからホランドまで</a><br><span style="color:#64748b;font-size:0.85rem;">ダーウィンの進化論からチューリング、ジョン・ホランドによる定式化の歴史。</span></li>
-            <li style="margin-bottom:8px;">📢 <a href="/blog/dev-log-20260801.html" style="color:#c084fc;font-weight:600;">開発ログ：PWA導入ガイドモーダル実装＆スワイプ日本語化</a><br><span style="color:#64748b;font-size:0.85rem;">画像付きPWA追加ガイドの実装、スワイプ判定の日本語化（っぽい/ぽくない）、ads.txt最適化。</span></li>
-          </ul>
-
-          <h2 style="color:#f1f5f9;font-size:1.5rem;font-weight:800;border-left:4px solid #a855f7;padding-left:12px;margin-top:36px;margin-bottom:14px;">サイトナビゲーション</h2>
-          <ul style="list-style:none;padding-left:0;margin-bottom:30px;line-height:2.0;">
-            <li>👉 <a href="/about.html" style="color:#c084fc;font-weight:600;">gene46について — プロジェクト詳細・開発ビジョン・FAQ</a></li>
-            <li>👉 <a href="/blog/index.html" style="color:#c084fc;font-weight:600;">公式ブログ一覧 — 全12記事</a></li>
-            <li>👉 <a href="/terms.html" style="color:#c084fc;font-weight:600;">サービス利用規約</a></li>
-            <li>👉 <a href="/privacy.html" style="color:#c084fc;font-weight:600;">プライバシーポリシー</a></li>
-            <li>👉 <a href="/legal.html" style="color:#c084fc;font-weight:600;">特定商取引法に基づく表記・返金方針</a></li>
-            <li>👉 <a href="/contact.html" style="color:#c084fc;font-weight:600;">お問い合わせ窓口</a></li>
-          </ul>
-
-          <p style="color:#475569;font-size:0.8rem;text-align:center;margin-top:40px;">© 2026 gene46 Project. All rights reserved.</p>
-        </article>
-      </div>
+      <footer>
+        <span>© 2026 gene46.net</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/gene46/about.html" data-ja="gene46について" data-en="About">gene46について</a>
+          <a href="/gene46/blog/index.html" data-ja="公式ブログ" data-en="Blog">公式ブログ</a>
+          <a href="/gene46/terms.html" data-ja="利用規約" data-en="Terms">利用規約</a>
+          <a href="/gene46/privacy.html" data-ja="プライバシーポリシー" data-en="Privacy">プライバシーポリシー</a>
+          <a href="/gene46/contact.html" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a>
+        </nav>
+      </footer>
     </div>
 
-    <!-- Hide static SEO content once React has mounted into #root -->
     <script>
       (function() {
-        function hideStaticContent() {
-          var el = document.getElementById('seo-static-content');
-          if (el) el.style.display = 'none';
+        var currentLang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+        function applyLang(lang) {
+          currentLang = lang;
+          document.documentElement.lang = lang;
+          var nodes = document.querySelectorAll('[data-ja][data-en]');
+          for (var i = 0; i < nodes.length; i++) {
+            nodes[i].textContent = nodes[i].getAttribute('data-' + lang);
+          }
         }
-        var root = document.getElementById('root');
-        if (root) {
-          var observer = new MutationObserver(function() {
-            if (root.childElementCount > 0) {
-              observer.disconnect();
-              hideStaticContent();
-            }
+        applyLang(currentLang);
+        var btn = document.getElementById('lang-toggle');
+        if (btn) {
+          btn.addEventListener('click', function() {
+            applyLang(currentLang === 'ja' ? 'en' : 'ja');
           });
-          observer.observe(root, { childList: true });
-          // Fallback: hide after 5 seconds if React somehow fails to mount
-          setTimeout(hideStaticContent, 5000);
         }
       })();
     </script>
-
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
